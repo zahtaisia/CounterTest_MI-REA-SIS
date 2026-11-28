@@ -1,0 +1,197 @@
+Файл: 20261127_095259_gigachat_GigaChat-2-Pro.json 
+
+======================================================================
+tree_depth #1: MISSED 
+Ограничения (по версии LLM): 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n | лимит: 1.0
+--- логи ---
+   LLM вернула код с синтаксической ошибкой — запрашиваем заново
+   LLM вернула код с синтаксической ошибкой — запрашиваем заново
+   Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n
+   Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с
+   Гипотез об ошибке: 4
+--- отбракованные тесты ---
+   '1\n1 2\n'
+   '1\n1 2\n'
+   '1\n1 2\n'
+--- валидатор ---
+import sys
+def validate():
+    input = sys.stdin.read().split()
+    if len(input) != 2 * int(input[0]) - 1:
+        return False
+    n = int(input[0])
+    if not (1 <= n <= 10**5):
+        return False
+    edges = set()
+    for i in range(n - 1):
+        u = int(input[2*i + 1])
+        v = int(input[2*i + 2])
+        if not (1 <= u <= n) or not (1 <= v <= n):
+            return False
+        if u == v or (u, v) in edges or (v, u) in edges:
+            return False
+        edges.add((u, v))
+    # Check connectivity (can be done via DFS/BFS but here we check edge count)
+    if len(edges) != n - 1:
+        return False
+    return True
+if not validate():
+    exit(1)
+--- попытки ---
+   Тест на одноэлементное дерево: no_diff
+   Линейное дерево: no_diff
+   Дерево с ветвлением: no_diff
+   Звездообразное дерево: no_diff
+   Случайные малые тесты (300 шт.): no_diff
+======================================================================
+tree_depth #2: MISSED 
+Ограничения (по версии LLM): 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n | лимит: 1.0
+--- логи ---
+   Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n
+   Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с
+   Гипотез об ошибке: 4
+--- отбракованные тесты ---
+--- валидатор ---
+import sys
+from collections import defaultdict
+def validate():
+    input = sys.stdin.read().split()
+    if len(input) != 2 * int(input[0]) - 1:
+        exit(1)
+    n = int(input[0])
+    if not (1 <= n <= 10**5):
+        exit(1)
+    edges = set()
+    adj = defaultdict(list)
+    idx = 1
+    for _ in range(n - 1):
+        u = int(input[idx])
+        v = int(input[idx + 1])
+        if not (1 <= u <= n and 1 <= v <= n):
+            exit(1)
+        if u == v:
+            exit(1)
+        edge = frozenset([u, v])
+        if edge in edges:
+            exit(1)
+        edges.add(edge)
+        adj[u].append(v)
+        adj[v].append(u)
+        idx += 2
+    # Check connectivity using DFS
+    visited = [False] * (n + 1)
+    stack = [1]
+    visited[1] = True
+    while stack:
+        node = stack.pop()
+        for neighbor in adj[node]:
+            if not visited[neighbor]:
+                visited[neighbor] = True
+                stack.append(neighbor)
+    if not all(visited[1:]):
+        exit(1)
+    exit(0)
+validate()
+--- попытки ---
+   Дерево из одной вершины: no_diff
+   Линейное дерево: no_diff
+   Полное бинарное дерево: no_diff
+   Звезда (все рёбра идут от корня): no_diff
+   Случайные малые тесты (300 шт.): no_diff
+======================================================================
+tree_depth #3: MISSED 
+Ограничения (по версии LLM): 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n | лимит: 1.0
+--- логи ---
+   Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n
+   Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с
+   Гипотез об ошибке: 4
+   Валидатор подтверждён: отбракованные тесты действительно нарушают условие
+   Все случайные тесты отбракованы валидатором; стресс-тест прерван
+   Генератор выдал 1 невалидных тестов из 12; первая ошибка: tle
+--- отбракованные тесты ---
+   '5\n1 2\n2 1\n1 3\n3 4\n'
+   '3\n1 2\n2 1\n'
+   '7\n1 2\n2 1\n1 3\n3 4\n4 5\n5 6\n'
+--- валидатор ---
+import sys
+def validate():
+    input = sys.stdin.read().split()
+    if len(input) != 2 * int(input[0]) - 1:
+        return False
+    n = int(input[0])
+    if not (1 <= n <= 10**5):
+        return False
+    edges = set()
+    for i in range(n - 1):
+        u = int(input[2*i + 1])
+        v = int(input[2*i + 2])
+        if not (1 <= u <= n and 1 <= v <= n):
+            return False
+        if u == v:
+            return False
+        edge = frozenset([u, v])
+        if edge in edges:
+            return False
+        edges.add(edge)
+    # Check connectivity (can be done using DFS/BFS but here we check degrees)
+    degree = [0] * (n + 1)
+    for u, v in edges:
+        degree[u] += 1
+        degree[v] += 1
+    if sum(degree) != 2 * (n - 1):
+        return False
+    return True
+if not validate():
+    exit(1)
+--- попытки ---
+   Тест на одно ребро: no_diff
+   Цепочка вершин: no_diff
+   Полное бинарное дерево: no_diff
+   Звезда (все рёбра идут от корня): no_diff
+   Случайные малые тесты (12 шт.): no_diff
+======================================================================
+segments_union #3: MISSED ни один тест не прошёл валидатор (отбраковано 20)
+Ограничения (по версии LLM): 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9 | лимит: 1.0
+--- логи ---
+   Ограничения: 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9
+   Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с
+   Гипотез об ошибке: 8
+   Валидатор подтверждён: отбракованные тесты действительно нарушают условие
+   Валидатор подтверждён: отбракованные тесты действительно нарушают условие
+   Все случайные тесты отбракованы валидатором; стресс-тест прерван
+--- отбракованные тесты ---
+   '3\n0 1\n2 3\n4 5'
+   '2\n1 5\n2 4'
+   '2\n1 2\n2 3'
+--- валидатор ---
+import sys
+def validate():
+    input = sys.stdin.read().split()
+    if len(input) != 2 + 2 * int(input[0]):
+        return False
+    try:
+        n = int(input[0])
+        if not (1 <= n <= 10**5):
+            return False
+        idx = 1
+        for _ in range(n):
+            l = int(input[idx])
+            r = int(input[idx+1])
+            if not (0 <= l <= r <= 10**9):
+                return False
+            idx += 2
+        return True
+    except ValueError:
+        return False
+if not validate():
+    exit(1)
+--- попытки ---
+   Отсутствие перекрытий: invalid
+   Полное перекрытие: invalid
+   Касание границ: invalid
+   Один большой сегмент: invalid
+   Максимальная длина: invalid
+   Минимальное входное значение: invalid
+   Повторяющиеся точки: invalid
+   Большое количество одинаковых сегментов: invalid
+   Случайные малые тесты (12 шт.): no_diff

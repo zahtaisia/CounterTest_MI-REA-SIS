@@ -1,0 +1,9 @@
+{
+  "mode": "qwen",
+  "total_pairs": 25,
+  "processed": 11,
+  "verified_countertests": 8,
+  "errors": 1,
+  "quota_exhausted": true,
+  "note": "Model quota exhausted; remaining pairs were not run. Existing tests are saved."
+}

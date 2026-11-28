@@ -1,0 +1,163 @@
+{
+  "confirmed": {
+    "10-1": {
+      "verdict": "WA",
+      "input_sha256": "7c751c6c6aa59d970e268e92f3913dc71ae965a58b8060ef7bfe9719eac459d8",
+      "input_bytes": 51,
+      "origin": "10-1",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 3",
+      "expected": "YES\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011177,
+          "wall_ms": 30,
+          "observed_peak_rss_bytes": 9846784,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011133,
+          "wall_ms": 14,
+          "observed_peak_rss_bytes": 622592,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-2": {
+      "verdict": "WA",
+      "input_sha256": "30f9383fe8acdcce0e52892ae1c00b024361a8aaea21eb18305fe29dbf9f585b",
+      "input_bytes": 47,
+      "origin": "10-2",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 0",
+      "expected": "YES\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008731,
+          "wall_ms": 45,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008665,
+          "wall_ms": 12,
+          "observed_peak_rss_bytes": 638976,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-3": {
+      "verdict": "WA",
+      "input_sha256": "ef87e945e1a58da5c78706ec8782a34b371151e48028e654b39cfc668f1f1be7",
+      "input_bytes": 47,
+      "origin": "10-3",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 0",
+      "expected": "NO\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008255,
+          "wall_ms": 45,
+          "observed_peak_rss_bytes": 1097728,
+          "stderr": "",
+          "stdout_preview": "YES"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008132,
+          "wall_ms": 11,
+          "observed_peak_rss_bytes": 458752,
+          "stderr": "",
+          "stdout_preview": "YES"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-4": {
+      "verdict": "WA",
+      "input_sha256": "bdeabb7f75e4a9e3ef705053ec925b4d345519e9105eb7b86eddd5c5eadd8773",
+      "input_bytes": 49,
+      "origin": "10-4",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 1",
+      "expected": "NO\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.007935,
+          "wall_ms": 46,
+          "observed_peak_rss_bytes": 344064,
+          "stderr": "",
+          "stdout_preview": "YES\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.00842,
+          "wall_ms": 11,
+          "observed_peak_rss_bytes": 475136,
+          "stderr": "",
+          "stdout_preview": "YES\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-5": {
+      "verdict": "WA",
+      "input_sha256": "6a3438144c8c25f82e8f3f198aada0150cb48dd968df05f0c99b6b05a2cc4cd1",
+      "input_bytes": 49,
+      "origin": "10-5",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 0",
+      "expected": "YES\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008262,
+          "wall_ms": 44,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "NO"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.007976,
+          "wall_ms": 11,
+          "observed_peak_rss_bytes": 589824,
+          "stderr": "",
+          "stdout_preview": "NO"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    }
+  },
+  "unconfirmed": {},
+  "rejected": [],
+  "sources": [
+    {
+      "run": "retry-task10-proper",
+      "mode": "offline_profiles"
+    }
+  ],
+  "confirmed_count": 5
+}

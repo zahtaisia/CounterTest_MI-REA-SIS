@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.secrets/
+.last_submit_time
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

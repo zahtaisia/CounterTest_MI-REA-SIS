@@ -1,0 +1,2137 @@
+{
+ "provider": "gigachat",
+ "model": "GigaChat-2-Pro",
+ "rows": [
+  {
+   "id": "sum_overflow",
+   "title": "Сумма массива",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: переполнение int",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 16.3,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    if len(data) != int(data[0]) + 1:\n        print('Wrong number of elements')\n        exit(1)\n    n = int(data[0])\n    if not (1 <= n <= 10**5):\n        print(f'n out of range: {n}')\n        exit(1)\n    try:\n        arr = list(map(int, data[1:]))\n    except ValueError:\n        print('Non-integer value found')\n        exit(1)\n    for x in arr:\n        if abs(x) > 10**9:\n            print(f'Value out of range: {x}')\n            exit(1)\n    exit(0)\nif __name__ == '__main__':\n    main()",
+    "reference_code": "import sys\ndef solve(n, arr):\n    return sum(arr)\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    arr = list(map(int, input().split()))\n    result = solve(n, arr)\n    print(result)\nif __name__ == '__main__':\n    main()",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение суммы",
+      "kind": "generator",
+      "content": "print(\"100000\")\nprint(' '.join(str(10**9) for _ in range(100000)))"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "5\n-1 -2 -3 -4 -5"
+     },
+     {
+      "name": "Минимальный размер входных данных",
+      "kind": "input",
+      "content": "1\n42"
+     },
+     {
+      "name": "Максимальный размер входных данных",
+      "kind": "generator",
+      "content": "print(\"100000\")\nprint(' '.join(map(str, range(1, 100001))))"
+     },
+     {
+      "name": "Альтернативное переполнение",
+      "kind": "input",
+      "content": "3\n1000000000 -1000000000 1"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 5",
+     "Контртест найден по гипотезе: Переполнение суммы"
+    ]
+   },
+   "attempts": [
+    "Переполнение суммы: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "100000\n1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "sum_overflow",
+   "title": "Сумма массива",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: переполнение int",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 21.1,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    if len(data) != int(data[0]) + 1:\n        print('Invalid number of elements')\n        return 1\n    try:\n        n = int(data[0])\n        if not (1 <= n <= 10**5):\n            print(f'n out of range: {n}')\n            return 1\n        arr = list(map(int, data[1:]))\n        if len(arr) != n:\n            print(f'Array length mismatch: expected {n}, got {len(arr)}')\n            return 1\n        for x in arr:\n            if abs(x) > 10**9:\n                print(f'Value out of range: {x}')\n                return 1\n    except ValueError:\n        print('Conversion error')\n        return 1\n    return 0\nif __name__ == '__main__':\n    sys.exit(main())",
+    "reference_code": "import sys\ndef solve(n, arr):\n    return sum(arr)\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    arr = list(map(int, input().split()))\n    result = solve(n, arr)\n    print(result)\nif __name__ == '__main__':\n    main()",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение суммы",
+      "kind": "generator",
+      "content": "print(\"100000\")\nfor _ in range(100000):\n    print(\"1000000000\")"
+     },
+     {
+      "name": "Тест на минимальное n",
+      "kind": "input",
+      "content": "1\n5"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "3\n-1 -2 -3"
+     },
+     {
+      "name": "Числа близкие к границам допустимого диапазона",
+      "kind": "input",
+      "content": "2\n1000000000 999999999"
+     },
+     {
+      "name": "Альтернативное переполнение",
+      "kind": "input",
+      "content": "2\n1000000000 -1000000000"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 5",
+     "Контртест найден по гипотезе: Переполнение суммы"
+    ]
+   },
+   "attempts": [
+    "Переполнение суммы: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "100000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "sum_overflow",
+   "title": "Сумма массива",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: переполнение int",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 26.4,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != int(input[0]) + 1:\n        return False\n    try:\n        n = int(input[0])\n        if not (1 <= n <= 10**5):\n            return False\n        arr = list(map(int, input[1:]))\n        if any(abs(x) > 10**9 for x in arr):\n            return False\n    except ValueError:\n        return False\n    return True\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\ninput = sys.stdin.read\ndata = input().split()\nn = int(data[0])\na = map(int, data[1:n+1])\nprint(sum(a))",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение суммы",
+      "kind": "generator",
+      "content": "print(\"100000\")\nfor _ in range(100000):\n    print(\"1000000000\")"
+     },
+     {
+      "name": "Тест с одним элементом",
+      "kind": "input",
+      "content": "1\n5"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "3\n-1 -2 -3"
+     },
+     {
+      "name": "Альтернативное переполнение",
+      "kind": "input",
+      "content": "2\n1000000000 -1000000000"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4",
+     "Контртест найден по гипотезе: Переполнение суммы"
+    ]
+   },
+   "attempts": [
+    "Переполнение суммы: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "100000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000000\n1000000",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "max_subarray",
+   "title": "Максимальная сумма подотрезка",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: все числа отрицательные",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 23.6,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    n = int(data[0])\n    if not (1 <= n <= 10**5):\n        print('Invalid n')\n        exit(1)\n    nums = list(map(int, data[1:]))\n    if len(nums) != n:\n        print('Incorrect number of elements')\n        exit(1)\n    for num in nums:\n        if abs(num) > 10**9:\n            print('Number out of range')\n            exit(1)\n    exit(0)\nif __name__ == '__main__':\n    main()",
+    "reference_code": "import sys\ndef max_subarray_sum(arr):\n    max_ending_here = max_so_far = arr[0]\n    for x in arr[1:]:\n        max_ending_here = max(x, max_ending_here + x)\n        max_so_far = max(max_so_far, max_ending_here)\n    return max_so_far\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    n = int(data[0])\n    nums = list(map(int, data[1:]))\n    result = max_subarray_sum(nums)\n    print(result)\nif __name__ == '__main__':\n    main()",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "1\n-1"
+     },
+     {
+      "name": "Одинаковые отрицательные значения",
+      "kind": "input",
+      "content": "5\n-10 -10 -10 -10 -10"
+     },
+     {
+      "name": "Минимальное входное ограничение",
+      "kind": "input",
+      "content": "1\n1"
+     },
+     {
+      "name": "Альтернативный максимум среди отрицательных",
+      "kind": "input",
+      "content": "-10 -5 -20"
+     },
+     {
+      "name": "Чередующиеся положительные и отрицательные",
+      "kind": "input",
+      "content": "5\n1 -2 3 -4 5"
+     },
+     {
+      "name": "Максимальная длина массива",
+      "kind": "generator",
+      "content": "print(10**5)\nprint(' '.join(['1']*10**5))"
+     },
+     {
+      "name": "Большие числовые значения",
+      "kind": "input",
+      "content": "3\n1000000000 -1000000000 1000000000"
+     },
+     {
+      "name": "Положительные и отрицательные смешанные",
+      "kind": "input",
+      "content": "6\n-2 1 -3 4 -1 2"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Отрицательные числа"
+    ]
+   },
+   "attempts": [
+    "Отрицательные числа: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1\n-1",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "max_subarray",
+   "title": "Максимальная сумма подотрезка",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: все числа отрицательные",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 21.9,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read().split()\n    if len(input) != int(input[0]) + 1:\n        exit(1)\n    n = int(input[0])\n    if not (1 <= n <= 10**5):\n        exit(1)\n    try:\n        arr = list(map(int, input[1:]))\n    except ValueError:\n        exit(1)\n    for x in arr:\n        if abs(x) > 10**9:\n            exit(1)\n    exit(0)\nif __name__ == '__main__':\n    main()",
+    "reference_code": "import sys\ndef max_subarray_sum(arr):\n    max_ending_here = max_so_far = arr[0]\n    for num in arr[1:]:\n        max_ending_here = max(num, max_ending_here + num)\n        max_so_far = max(max_so_far, max_ending_here)\n    return max_so_far\ndef main():\n    input = sys.stdin.read().split()\n    n = int(input[0])\n    arr = list(map(int, input[1:n+1]))\n    result = max_subarray_sum(arr)\n    print(result)\nif __name__ == '__main__':\n    main()",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "1\n-1"
+     },
+     {
+      "name": "Все элементы равны нулю",
+      "kind": "input",
+      "content": "3\n0 0 0"
+     },
+     {
+      "name": "Увеличение размера входных данных",
+      "kind": "generator",
+      "content": "print(100000)\nprint(' '.join(['1']*100000))"
+     },
+     {
+      "name": "Альтернативное решение для всех отрицательных",
+      "kind": "input",
+      "content": "5\n-2 -1 -3 -4 -5"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4",
+     "Контртест найден по гипотезе: Отрицательные числа"
+    ]
+   },
+   "attempts": [
+    "Отрицательные числа: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1\n-1",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "max_subarray",
+   "title": "Максимальная сумма подотрезка",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: все числа отрицательные",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 16.6,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != int(input[0]) + 1:\n        return False\n    n = int(input[0])\n    if not (1 <= n <= 10**5):\n        return False\n    try:\n        arr = list(map(int, input[1:]))\n    except ValueError:\n        return False\n    if any(abs(x) > 10**9 for x in arr):\n        return False\n    return True\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\ndef solve(arr):\n    max_sum = float('-inf')\n    current_sum = 0\n    for num in arr:\n        current_sum += num\n        max_sum = max(max_sum, current_sum)\n        # Reset current sum if it's negative to start new subarray\n        if current_sum < 0:\n            current_sum = 0\n    return max_sum\n# Read input\ninput = sys.stdin.read().strip().split('\\n')\nn = int(input[0])\nar = list(map(int, input[1].split()))\n# Print result\nprint(solve(ar))",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "1\n-1"
+     },
+     {
+      "name": "Одинаковые отрицательные элементы",
+      "kind": "input",
+      "content": "5\n-10 -10 -10 -10 -10"
+     },
+     {
+      "name": "Минимальное входное ограничение",
+      "kind": "input",
+      "content": "1\n1"
+     },
+     {
+      "name": "Альтернативный крайний случай",
+      "kind": "input",
+      "content": "1\n-1000000000"
+     },
+     {
+      "name": "Чередующиеся положительные и отрицательные числа",
+      "kind": "input",
+      "content": "5\n1 -1 1 -1 1"
+     },
+     {
+      "name": "Убывающая последовательность",
+      "kind": "input",
+      "content": "5\n5 4 3 2 1"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 6",
+     "Контртест найден по гипотезе: Отрицательные числа"
+    ]
+   },
+   "attempts": [
+    "Отрицательные числа: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1\n-1",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "coin_greedy",
+   "title": "Размен монет",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: жадный алгоритм неверен",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 7,
+   "note": "",
+   "seconds": 32.7,
+   "debug": {
+    "constraints": "1 ≤ k ≤ 10, 1 ≤ S ≤ 1000, 1 ≤ номинал ≤ 100, все номиналы различны, среди них есть 1",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().strip().split()\n    if len(input) != int(input[0]) + 2:\n        return False\n    k = int(input[0])\n    s = int(input[1])\n    coins = list(map(int, input[2:]))\n    if not (1 <= k <= 10):\n        return False\n    if not (1 <= s <= 1000):\n        return False\n    if len(coins) != k:\n        return False\n    if min(coins) < 1 or max(coins) > 100:\n        return False\n    if 1 not in coins:\n        return False\n    if len(set(coins)) != k:\n        return False\n    return True\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\ninput = sys.stdin.read().split()\nk = int(input[0])\ns = int(input[1])\ncoins = list(map(int, input[2:]))\ndef dp_min_coins(s, coins):\n    dp = [float('inf')] * (s + 1)\n    dp[0] = 0\n    for i in range(1, s + 1):\n        for coin in coins:\n            if i >= coin:\n                dp[i] = min(dp[i], dp[i - coin] + 1)\n    return dp[s]\nprint(dp_min_coins(s, coins))",
+    "rejected_samples": [
+     "3 10\n2 5 10",
+     "3 0\n1 2 5",
+     "3 5\n10 20 50"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие монеты номиналом 1",
+      "kind": "input",
+      "content": "3 10\n2 5 10"
+     },
+     {
+      "name": "Сумма равна 0",
+      "kind": "input",
+      "content": "3 0\n1 2 5"
+     },
+     {
+      "name": "Монеты большие суммы",
+      "kind": "input",
+      "content": "3 5\n10 20 50"
+     },
+     {
+      "name": "Только одна монета",
+      "kind": "input",
+      "content": "1 10\n1"
+     },
+     {
+      "name": "Номиналы близки к сумме",
+      "kind": "input",
+      "content": "3 999\n1 998 999"
+     },
+     {
+      "name": "Различные номиналы, сложная комбинация",
+      "kind": "input",
+      "content": "4 12\n1 3 4 7"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ k ≤ 10, 1 ≤ S ≤ 1000, 1 ≤ номинал ≤ 100, все номиналы различны, среди них есть 1",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 6",
+     "Расхождение найдено на случайном тесте #4"
+    ]
+   },
+   "attempts": [
+    "Отсутствие монеты номиналом 1: invalid",
+    "Сумма равна 0: invalid",
+    "Монеты большие суммы: invalid",
+    "Только одна монета: no_diff",
+    "Номиналы близки к сумме: invalid",
+    "Различные номиналы, сложная комбинация: no_diff",
+    "Случайные малые тесты (4 шт.): wa"
+   ],
+   "invalid": 4,
+   "unvalidated": false,
+   "test": "4 311\n15 94 1 52\n",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "coin_greedy",
+   "title": "Размен монет",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: жадный алгоритм неверен",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 10,
+   "note": "",
+   "seconds": 26.3,
+   "debug": {
+    "constraints": "1 <= k <= 10, 1 <= S <= 1000, 1 <= each coin denomination <= 100, denominations are unique and include 1",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().strip().split()\n    if len(input) != int(input[0]) + 2:\n        return False\n    k = int(input[0])\n    s = int(input[1])\n    if not (1 <= k <= 10):\n        return False\n    if not (1 <= s <= 1000):\n        return False\n    coins = list(map(int, input[2:]))\n    if len(coins) != k:\n        return False\n    if min(coins) < 1 or max(coins) > 100:\n        return False\n    if 1 not in coins:\n        return False\n    if len(set(coins)) != k:\n        return False\n    return True\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\ninput = sys.stdin.read().split()\nk = int(input[0])\ns = int(input[1])\ndenominations = list(map(int, input[2:]))\ndef dp_min_coins(s, coins):\n    dp = [float('inf')] * (s + 1)\n    dp[0] = 0\n    for amount in range(1, s + 1):\n        for coin in coins:\n            if coin <= amount:\n                dp[amount] = min(dp[amount], dp[amount - coin] + 1)\n    return dp[s]\nprint(dp_min_coins(s, denominations))",
+    "rejected_samples": [
+     "2 10\n5 10",
+     "3 1000\n1 500 100"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие монеты номиналом 1",
+      "kind": "input",
+      "content": "2 10\n5 10"
+     },
+     {
+      "name": "S равно сумме всех номиналов",
+      "kind": "input",
+      "content": "3 6\n1 2 3"
+     },
+     {
+      "name": "Монеты образуют арифметическую прогрессию",
+      "kind": "input",
+      "content": "4 10\n1 2 3 4"
+     },
+     {
+      "name": "Только одна монета номиналом 1",
+      "kind": "input",
+      "content": "1 10\n1"
+     },
+     {
+      "name": "Номиналы являются степенями двойки",
+      "kind": "input",
+      "content": "4 15\n1 2 4 8"
+     },
+     {
+      "name": "Большие значения суммы S",
+      "kind": "input",
+      "content": "3 1000\n1 500 100"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 <= k <= 10, 1 <= S <= 1000, 1 <= each coin denomination <= 100, denominations are unique and include 1",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 6",
+     "Расхождение найдено на случайном тесте #5"
+    ]
+   },
+   "attempts": [
+    "Отсутствие монеты номиналом 1: invalid",
+    "S равно сумме всех номиналов: no_diff",
+    "Монеты образуют арифметическую прогрессию: no_diff",
+    "Только одна монета номиналом 1: no_diff",
+    "Номиналы являются степенями двойки: no_diff",
+    "Большие значения суммы S: invalid",
+    "Случайные малые тесты (5 шт.): wa"
+   ],
+   "invalid": 2,
+   "unvalidated": false,
+   "test": "10 665\n1 5 33 34 47 61 69 85 90 96 \n",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "coin_greedy",
+   "title": "Размен монет",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: жадный алгоритм неверен",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 10,
+   "note": "",
+   "seconds": 233.7,
+   "debug": {
+    "constraints": "1 <= k <= 10, 1 <= S <= 1000, 1 <= each coin denomination <= 100, denominations are unique and include 1",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().strip().split()\n    if len(input) != int(input[0]) + 2:\n        return False\n    k = int(input[0])\n    s = int(input[1])\n    if not (1 <= k <= 10):\n        return False\n    if not (1 <= s <= 1000):\n        return False\n    coins = list(map(int, input[2:]))\n    if len(coins) != k:\n        return False\n    if min(coins) < 1 or max(coins) > 100:\n        return False\n    if 1 not in coins:\n        return False\n    if len(set(coins)) != k:\n        return False\n    return True\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\ndef solve(k, s, coins):\n    dp = [float('inf')] * (s + 1)\n    dp[0] = 0\n    for i in range(1, s + 1):\n        for c in coins:\n            if i >= c:\n                dp[i] = min(dp[i], dp[i - c] + 1)\n    return dp[s]\ninput = sys.stdin.read().strip().split()\nk = int(input[0])\ns = int(input[1])\ncoins = list(map(int, input[2:]))\nprint(solve(k, s, coins))",
+    "rejected_samples": [
+     "2 5\n2 3",
+     "2 1000\n500 1"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие монеты номиналом 1",
+      "kind": "input",
+      "content": "2 5\n2 3"
+     },
+     {
+      "name": "Монеты идут в порядке убывания",
+      "kind": "input",
+      "content": "3 10\n5 2 1"
+     },
+     {
+      "name": "Только одна монета",
+      "kind": "input",
+      "content": "1 10\n1"
+     },
+     {
+      "name": "S равно сумме всех уникальных монет",
+      "kind": "input",
+      "content": "3 6\n1 2 3"
+     },
+     {
+      "name": "Монеты близки по значению",
+      "kind": "input",
+      "content": "4 10\n9 8 7 1"
+     },
+     {
+      "name": "Максимальная сумма S",
+      "kind": "input",
+      "content": "2 1000\n500 1"
+     },
+     {
+      "name": "Монеты образуют последовательность степеней двойки",
+      "kind": "input",
+      "content": "4 15\n8 4 2 1"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 <= k <= 10, 1 <= S <= 1000, 1 <= each coin denomination <= 100, denominations are unique and include 1",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 7",
+     "Расхождение найдено на случайном тесте #4"
+    ]
+   },
+   "attempts": [
+    "Отсутствие монеты номиналом 1: invalid",
+    "Монеты идут в порядке убывания: no_diff",
+    "Только одна монета: no_diff",
+    "S равно сумме всех уникальных монет: no_diff",
+    "Монеты близки по значению: no_diff",
+    "Максимальная сумма S: invalid",
+    "Монеты образуют последовательность степеней двойки: no_diff",
+    "Случайные малые тесты (4 шт.): wa"
+   ],
+   "invalid": 2,
+   "unvalidated": false,
+   "test": "4 311\n15 94 1 52\n",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "lower_bound",
+   "title": "Первый элемент не меньше x",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: граница поиска (ответ n+1)",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 3,
+   "note": "",
+   "seconds": 28.9,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i|, |x| ≤ 10^9, array is non-decreasing",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input_line = sys.stdin.readline().strip().split()\n    if len(input_line) != 2:\n        return False\n    try:\n        n = int(input_line[0])\n        x = int(input_line[1])\n    except ValueError:\n        return False\n    if not (1 <= n <= 10**5):\n        return False\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    if len(arr) != n:\n        return False\n    if abs(x) > 10**9:\n        return False\n    prev = None\n    for num in arr:\n        if abs(num) > 10**9:\n            return False\n        if prev is not None and prev > num:\n            # Array must be non-decreasing\n            return False\n        prev = num\n    return True\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\ndef solve():\n    input_line = sys.stdin.readline().strip().split()\n    n = int(input_line[0])\n    x = int(input_line[1])\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    # Linear search for first element >= x\n    for idx, val in enumerate(arr):\n        if val >= x:\n            print(idx + 1)\n            return\n    print(n + 1)\nsolve()",
+    "rejected_samples": [
+     "0 5\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Пустой массив",
+      "kind": "input",
+      "content": "0 5\n"
+     },
+     {
+      "name": "Одинаковые элементы",
+      "kind": "input",
+      "content": "5 3\n3 3 3 3 3\n"
+     },
+     {
+      "name": "Элементы меньше искомого",
+      "kind": "input",
+      "content": "5 10\n1 2 3 4 5\n"
+     },
+     {
+      "name": "Элементы больше искомого",
+      "kind": "input",
+      "content": "5 5\n10 10 10 10 10\n"
+     },
+     {
+      "name": "Исключительно большие числа",
+      "kind": "input",
+      "content": "3 1000000000\n1000000000 1000000000 1000000000\n"
+     },
+     {
+      "name": "Граничный случай n=1",
+      "kind": "input",
+      "content": "1 5\n5\n"
+     },
+     {
+      "name": "Чередующиеся значения",
+      "kind": "input",
+      "content": "5 5\n4 5 4 5 4\n"
+     },
+     {
+      "name": "Увеличение шага деления пополам",
+      "kind": "generator",
+      "content": "print(\"100000 500000000\")\nfor i in range(1, 100001):\n    print(i * 10000, end=' ')\nprint()"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i|, |x| ≤ 10^9, array is non-decreasing",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Элементы меньше искомого"
+    ]
+   },
+   "attempts": [
+    "Пустой массив: invalid",
+    "Одинаковые элементы: no_diff",
+    "Элементы меньше искомого: wa"
+   ],
+   "invalid": 1,
+   "unvalidated": false,
+   "test": "5 10\n1 2 3 4 5\n",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "lower_bound",
+   "title": "Первый элемент не меньше x",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: граница поиска (ответ n+1)",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 3,
+   "note": "",
+   "seconds": 20.7,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i|, |x| ≤ 10^9, array is non-decreasing",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input_line = sys.stdin.readline().strip().split()\n    if len(input_line) != 2:\n        return False\n    try:\n        n = int(input_line[0])\n        x = int(input_line[1])\n    except ValueError:\n        return False\n    if not (1 <= n <= 10**5):\n        return False\n    if abs(x) > 10**9:\n        return False\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    if len(arr) != n:\n        return False\n    if any(abs(a) > 10**9 for a in arr):\n        return False\n    # Check non-decreasing property\n    for i in range(n - 1):\n        if arr[i] > arr[i + 1]:\n            return False\n    return True\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\ndef solve():\n    input_line = sys.stdin.readline().strip().split()\n    n = int(input_line[0])\n    x = int(input_line[1])\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    # Find first element >= x using linear search\n    for idx, value in enumerate(arr):\n        if value >= x:\n            print(idx + 1)\n            return\n    print(n + 1)\nsolve()",
+    "rejected_samples": [
+     "0 5\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Пустой массив",
+      "kind": "input",
+      "content": "0 5\n"
+     },
+     {
+      "name": "Одинаковые элементы",
+      "kind": "input",
+      "content": "5 3\n3 3 3 3 3\n"
+     },
+     {
+      "name": "Элементы меньше искомого",
+      "kind": "input",
+      "content": "5 10\n1 2 3 4 5\n"
+     },
+     {
+      "name": "Элементы больше искомого",
+      "kind": "input",
+      "content": "5 5\n6 7 8 9 10\n"
+     },
+     {
+      "name": "Исключительный случай границы",
+      "kind": "input",
+      "content": "5 5\n1 2 3 4 5\n"
+     },
+     {
+      "name": "Большие значения элементов",
+      "kind": "input",
+      "content": "3 1000000000\n1 1000000000 1000000000\n"
+     },
+     {
+      "name": "Минимальная длина массива",
+      "kind": "input",
+      "content": "1 1\n1\n"
+     },
+     {
+      "name": "Максимальная длина массива",
+      "kind": "generator",
+      "content": "print('100000 1')\nprint(' '.join(map(str, [1]*100000)))"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i|, |x| ≤ 10^9, array is non-decreasing",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Элементы меньше искомого"
+    ]
+   },
+   "attempts": [
+    "Пустой массив: invalid",
+    "Одинаковые элементы: no_diff",
+    "Элементы меньше искомого: wa"
+   ],
+   "invalid": 1,
+   "unvalidated": false,
+   "test": "5 10\n1 2 3 4 5\n",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "lower_bound",
+   "title": "Первый элемент не меньше x",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: граница поиска (ответ n+1)",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 3,
+   "note": "",
+   "seconds": 19.8,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i|, |x| ≤ 10^9, array is non-decreasing",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input_line = sys.stdin.readline().strip().split()\n    if len(input_line) != 2:\n        return False\n    try:\n        n = int(input_line[0])\n        x = int(input_line[1])\n    except ValueError:\n        return False\n    if not (1 <= n <= 10**5):\n        return False\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    if len(arr) != n:\n        return False\n    if abs(x) > 10**9:\n        return False\n    prev = -10**10\n    for num in arr:\n        if abs(num) > 10**9 or num < prev:\n            return False\n        prev = num\n    return True\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\ndef solve():\n    input_line = sys.stdin.readline().strip().split()\n    n = int(input_line[0])\n    x = int(input_line[1])\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    # Linear search for first element >= x\n    for idx, val in enumerate(arr):\n        if val >= x:\n            print(idx + 1)\n            return\n    print(n + 1)\nsolve()",
+    "rejected_samples": [
+     "0 5\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Пустой массив",
+      "kind": "input",
+      "content": "0 5\n"
+     },
+     {
+      "name": "Одинаковые элементы",
+      "kind": "input",
+      "content": "5 3\n3 3 3 3 3\n"
+     },
+     {
+      "name": "Элементы меньше x",
+      "kind": "input",
+      "content": "5 10\n1 2 3 4 5\n"
+     },
+     {
+      "name": "Элементы больше x",
+      "kind": "input",
+      "content": "5 5\n6 7 8 9 10\n"
+     },
+     {
+      "name": "Граничные значения",
+      "kind": "input",
+      "content": "1 1000000000\n1000000000\n"
+     },
+     {
+      "name": "Последовательные числа",
+      "kind": "input",
+      "content": "5 3\n1 2 3 4 5\n"
+     },
+     {
+      "name": "Большие числа",
+      "kind": "input",
+      "content": "5 999999999\n1000000000 1000000001 1000000002 1000000003 1000000004\n"
+     },
+     {
+      "name": "Почти совпадающий массив",
+      "kind": "input",
+      "content": "5 5\n4 4 4 5 5\n"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i|, |x| ≤ 10^9, array is non-decreasing",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Элементы меньше x"
+    ]
+   },
+   "attempts": [
+    "Пустой массив: invalid",
+    "Одинаковые элементы: no_diff",
+    "Элементы меньше x: wa"
+   ],
+   "invalid": 1,
+   "unvalidated": false,
+   "test": "5 10\n1 2 3 4 5\n",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "pairs_sum",
+   "title": "Пары с заданной суммой",
+   "lang": "cpp",
+   "control": false,
+   "bug": "TLE: O(n^2) при n до 5*10^5",
+   "claimed": "TLE",
+   "independent": "TLE",
+   "tests": 3,
+   "note": "",
+   "seconds": 36.2,
+   "debug": {
+    "constraints": "2 ≤ n ≤ 5·10^5, |a_i| ≤ 10^9, |k| ≤ 2·10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input_line = sys.stdin.readline().strip().split()\n    if len(input_line) != 2:\n        return False\n    try:\n        n = int(input_line[0])\n        k = int(input_line[1])\n    except ValueError:\n        return False\n    if not (2 <= n <= 5 * 10**5):\n        return False\n    if abs(k) > 2 * 10**9:\n        return False\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    if len(arr) != n:\n        return False\n    for x in arr:\n        if abs(x) > 10**9:\n            return False\n    return True\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\nfrom collections import Counter\n\ndef solve(n, k, arr):\n    count = Counter(arr)\n    ans = 0\n    # Iterate through unique elements to avoid double counting\n    for num in set(arr):\n        complement = k - num\n        # If complement exists in array\n        if complement in count:\n            # If they are equal, choose pairs from same elements\n            if complement == num:\n                ans += count[num] * (count[num] - 1) // 2\n            # Otherwise multiply counts\n            else:\n                ans += count[num] * count[complement]\n    print(ans)\n\n# Read input\ninput_lines = sys.stdin.read().splitlines()\nn, k = map(int, input_lines[0].split())\narr = list(map(int, input_lines[1].split()))\nsolve(n, k, arr)",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение переменных",
+      "kind": "input",
+      "content": "2 2000000000\n1000000000 1000000000"
+     },
+     {
+      "name": "Большие входные данные",
+      "kind": "generator",
+      "content": "print('500000 1')\nprint(' '.join(['1']*500000))"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "3 -1\n-1 0 -1"
+     },
+     {
+      "name": "Одинаковые элементы",
+      "kind": "input",
+      "content": "4 2\n1 1 1 1"
+     },
+     {
+      "name": "Минимальное количество элементов",
+      "kind": "input",
+      "content": "2 3\n1 2"
+     },
+     {
+      "name": "Нет подходящих пар",
+      "kind": "input",
+      "content": "3 10\n1 2 3"
+     },
+     {
+      "name": "Число k равно сумме крайних элементов",
+      "kind": "input",
+      "content": "4 10\n1 2 3 7"
+     },
+     {
+      "name": "Элементы больше половины k",
+      "kind": "input",
+      "content": "4 10\n6 7 8 9"
+     }
+    ],
+    "logs": [
+     "Ограничения: 2 ≤ n ≤ 5·10^5, |a_i| ≤ 10^9, |k| ≤ 2·10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Превышено 3.0 с (лимит из условия 1.0 с); повтор: TLE",
+     "Контртест найден по гипотезе: Большие входные данные",
+     "Превышено 3.0 с (лимит из условия 1.0 с); повтор: TLE"
+    ]
+   },
+   "attempts": [
+    "Переполнение переменных: no_diff",
+    "Большие входные данные: tle"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "500000 1\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "pairs_sum",
+   "title": "Пары с заданной суммой",
+   "lang": "cpp",
+   "control": false,
+   "bug": "TLE: O(n^2) при n до 5*10^5",
+   "claimed": "TLE",
+   "independent": "TLE",
+   "tests": 3,
+   "note": "",
+   "seconds": 38.8,
+   "debug": {
+    "constraints": "2 ≤ n ≤ 5·10^5, |a_i| ≤ 10^9, |k| ≤ 2·10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input_line = sys.stdin.readline().strip().split()\n    if len(input_line) != 2:\n        return False\n    try:\n        n = int(input_line[0])\n        k = int(input_line[1])\n    except ValueError:\n        return False\n    if not (2 <= n <= 5 * 10**5):\n        return False\n    if abs(k) > 2 * 10**9:\n        return False\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    if len(arr) != n:\n        return False\n    for x in arr:\n        if abs(x) > 10**9:\n            return False\n    return True\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\nfrom collections import Counter\n\ndef solve(n, k, arr):\n    count = Counter(arr)\n    ans = 0\n    for num in arr:\n        target = k - num\n        # Count pairs where num + target == k\n        # Subtract one if target equals num to avoid counting itself\n        ans += count[target] - (num == target)\n    # Since each pair was counted twice, divide by 2\n    return ans // 2\n\n# Read input\ninput_lines = sys.stdin.read().splitlines()\nfirst_line = list(map(int, input_lines[0].split()))\nn, k = first_line[0], first_line[1]\narr = list(map(int, input_lines[1].split()))\n\n# Print result\nprint(solve(n, k, arr))",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение переменных",
+      "kind": "generator",
+      "content": "print('2 2000000000')\nprint('1000000000 1000000000')"
+     },
+     {
+      "name": "Большие входные данные",
+      "kind": "generator",
+      "content": "print('500000 0')\nfor _ in range(500000):\n    print(0, end=' ')"
+     },
+     {
+      "name": "Одинаковые элементы",
+      "kind": "generator",
+      "content": "print('5 10')\nprint('5 5 5 5 5')"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "generator",
+      "content": "print('4 -10')\nprint('-5 -5 -5 -5')"
+     },
+     {
+      "name": "Граничный случай n=2",
+      "kind": "input",
+      "content": "2 7\n3 4"
+     },
+     {
+      "name": "Нет подходящих пар",
+      "kind": "input",
+      "content": "3 10\n1 2 3"
+     },
+     {
+      "name": "Последовательность возрастающих чисел",
+      "kind": "generator",
+      "content": "print('5 7')\nprint('1 2 3 4 5')"
+     },
+     {
+      "name": "Чередующиеся положительные и отрицательные числа",
+      "kind": "generator",
+      "content": "print('6 0')\nprint('1 -1 1 -1 1 -1')"
+     }
+    ],
+    "logs": [
+     "Ограничения: 2 ≤ n ≤ 5·10^5, |a_i| ≤ 10^9, |k| ≤ 2·10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Превышено 3.0 с (лимит из условия 1.0 с); повтор: TLE",
+     "Контртест найден по гипотезе: Большие входные данные",
+     "Превышено 3.0 с (лимит из условия 1.0 с); повтор: TLE"
+    ]
+   },
+   "attempts": [
+    "Переполнение переменных: no_diff",
+    "Большие входные данные: tle"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "500000 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "pairs_sum",
+   "title": "Пары с заданной суммой",
+   "lang": "cpp",
+   "control": false,
+   "bug": "TLE: O(n^2) при n до 5*10^5",
+   "claimed": "TLE",
+   "independent": "TLE",
+   "tests": 2,
+   "note": "",
+   "seconds": 39.7,
+   "debug": {
+    "constraints": "2 ≤ n ≤ 5·10^5, |a_i| ≤ 10^9, |k| ≤ 2·10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input_line = sys.stdin.readline().strip().split()\n    if len(input_line) != 2:\n        return False\n    try:\n        n = int(input_line[0])\n        k = int(input_line[1])\n    except ValueError:\n        return False\n    if not (2 <= n <= 5 * 10**5):\n        return False\n    if abs(k) > 2 * 10**9:\n        return False\n    arr = list(map(int, sys.stdin.readline().strip().split()))\n    if len(arr) != n:\n        return False\n    for x in arr:\n        if abs(x) > 10**9:\n            return False\n    return True\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\nfrom collections import Counter\n\ndef solve(n, k, arr):\n    count = Counter(arr)\n    ans = 0\n    for x in arr:\n        target = k - x\n        # Count pairs where sum equals k\n        ans += count[target]\n        # Subtract one if target == x to avoid counting current element twice\n        if target == x:\n            ans -= 1\n    # Each pair was counted twice, so divide by 2\n    return ans // 2\n\n# Read input\ninput_lines = sys.stdin.read().splitlines()\nfirst_line = list(map(int, input_lines[0].split()))\nn, k = first_line[0], first_line[1]\nar = list(map(int, input_lines[1].split()))\n\n# Print result\nprint(solve(n, k, ar))",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Неправильный алгоритм",
+      "kind": "generator",
+      "content": "import random\nprint('500000 10')\nprint(' '.join(map(str, [random.randint(-10**9, 10**9) for _ in range(500000)])))\n"
+     },
+     {
+      "name": "Пробел между числами",
+      "kind": "input",
+      "content": "2 10\n5 5\n"
+     },
+     {
+      "name": "Одинаковые элементы",
+      "kind": "input",
+      "content": "4 10\n5 5 5 5\n"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "3 0\n-1 0 1\n"
+     },
+     {
+      "name": "Максимальное значение k",
+      "kind": "input",
+      "content": "2 2000000000\n1000000000 1000000000\n"
+     },
+     {
+      "name": "Минимальная длина массива",
+      "kind": "input",
+      "content": "2 10\n1 9\n"
+     }
+    ],
+    "logs": [
+     "Ограничения: 2 ≤ n ≤ 5·10^5, |a_i| ≤ 10^9, |k| ≤ 2·10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 6",
+     "Превышено 3.0 с (лимит из условия 1.0 с); повтор: TLE",
+     "Контртест найден по гипотезе: Неправильный алгоритм",
+     "Превышено 3.0 с (лимит из условия 1.0 с); повтор: TLE"
+    ]
+   },
+   "attempts": [
+    "Неправильный алгоритм: tle"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "500000 10\n967633803 -757063124 442464127 870557850 415820091 -639807162 -677796052 783923740 769210729 -23060297 -638413411 435872203 -918826170 -80314059 -348725051 573729742 -8130777 849648867 -500519017 692517091 -644604105 -165754773 -807293041 348184956 -785700293 204027501 707764990 -299329565",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "tree_depth",
+   "title": "Глубина дерева",
+   "lang": "python",
+   "control": false,
+   "bug": "RE: рекурсия на цепочке из 10^5 вершин",
+   "claimed": "RE",
+   "independent": "RE",
+   "tests": 5,
+   "note": "",
+   "seconds": 25.8,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\nfrom collections import defaultdict\ndef validate():\n    input = sys.stdin.read().split()\n    idx = 0\n    n = int(input[idx])\n    if not (1 <= n <= 10**5):\n        exit(1)\n    idx += 1\n    edges = []\n    adj = defaultdict(list)\n    for _ in range(n - 1):\n        u = int(input[idx])\n        v = int(input[idx + 1])\n        if not (1 <= u <= n) or not (1 <= v <= n):\n            exit(1)\n        if u == v:\n            exit(1)\n        edges.append((u, v))\n        adj[u].append(v)\n        adj[v].append(u)\n        idx += 2\n    # Check it's a tree using DFS\n    visited = set([1])\n    stack = [1]\n    while stack:\n        node = stack.pop()\n        for neighbor in adj[node]:\n            if neighbor not in visited:\n                visited.add(neighbor)\n                stack.append(neighbor)\n    if len(visited) != n:\n        exit(1)\n    # Ensure all nodes are reachable from vertex 1\n    if len(edges) != n - 1:\n        exit(1)\n    exit(0)",
+    "reference_code": "import sys\nfrom collections import deque\ndef solve():\n    input = sys.stdin.read().split()\n    idx = 0\n    n = int(input[idx])\n    idx += 1\n    adj = [[] for _ in range(n)]\n    for _ in range(n - 1):\n        u = int(input[idx]) - 1\n        v = int(input[idx + 1]) - 1\n        adj[u].append(v)\n        adj[v].append(u)\n        idx += 2\n    # BFS from vertex 0 (vertex 1 in problem statement)\n    max_dist = 0\n    queue = deque([(0, 0)])  # (current_node, distance_from_start)\n    visited = [False] * n\n    visited[0] = True\n    while queue:\n        node, dist = queue.popleft()\n        max_dist = max(max_dist, dist)\n        for neighbor in adj[node]:\n            if not visited[neighbor]:\n                visited[neighbor] = True\n                queue.append((neighbor, dist + 1))\n    print(max_dist)\n\nsolve()",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Тест на одноэлементное дерево",
+      "kind": "input",
+      "content": "1\n"
+     },
+     {
+      "name": "Линейное дерево вправо",
+      "kind": "input",
+      "content": "5\n1 2\n2 3\n3 4\n4 5\n"
+     },
+     {
+      "name": "Линейное дерево влево",
+      "kind": "input",
+      "content": "5\n2 1\n3 2\n4 3\n5 4\n"
+     },
+     {
+      "name": "Дерево с максимальной глубиной",
+      "kind": "generator",
+      "content": "print(100000)\nfor i in range(1, 100000):\n    print(i, i+1)"
+     },
+     {
+      "name": "Полное бинарное дерево",
+      "kind": "generator",
+      "content": "print(15)\nfor i in range(1, 8):\n    print(i, 2*i)\n    print(i, 2*i+1)"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 5",
+     "Контртест найден по гипотезе: Дерево с максимальной глубиной"
+    ]
+   },
+   "attempts": [
+    "Тест на одноэлементное дерево: no_diff",
+    "Линейное дерево вправо: no_diff",
+    "Линейное дерево влево: no_diff",
+    "Дерево с максимальной глубиной: re"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "100000\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n10 11\n11 12\n12 13\n13 14\n14 15\n15 16\n16 17\n17 18\n18 19\n19 20\n20 21\n21 22\n22 23\n23 24\n24 25\n25 26\n26 27\n27 28\n28 29\n29 30\n30 31\n31 32\n32 33\n33 34\n34 35\n35 36\n36 37\n37 38\n38 39\n39 40\n40 41\n41 42\n42 43\n43 44\n44 45\n45 46\n46 47\n47 48\n48 49\n49 50\n50 51\n51 52\n52 5",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "tree_depth",
+   "title": "Глубина дерева",
+   "lang": "python",
+   "control": false,
+   "bug": "RE: рекурсия на цепочке из 10^5 вершин",
+   "claimed": "RE",
+   "independent": "RE",
+   "tests": 20,
+   "note": "",
+   "seconds": 29.8,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\nfrom collections import defaultdict\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 * int(input[0]) - 1:\n        exit(1)\n    n = int(input[0])\n    if not (1 <= n <= 10**5):\n        exit(1)\n    edges = []\n    seen_edges = set()\n    for i in range(n - 1):\n        u = int(input[2*i + 1])\n        v = int(input[2*i + 2])\n        if not (1 <= u <= n and 1 <= v <= n):\n            exit(1)\n        # Check for duplicate edges\n        edge_key = tuple(sorted([u, v]))\n        if edge_key in seen_edges:\n            exit(1)\n        seen_edges.add(edge_key)\n        edges.append((u, v))\n    # Build adjacency list\n    adj = defaultdict(list)\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    # BFS to check connectivity and count components\n    visited = [False] * (n + 1)\n    queue = [1]\n    visited[1] = True\n    while queue:\n        node = queue.pop(0)\n        for neighbor in adj[node]:\n            if not visited[neighbor]:\n                visited[neighbor] = True\n                queue.append(neighbor)\n    if not all(visited[1:]):\n        exit(1)\n    exit(0)",
+    "reference_code": "import sys\nfrom collections import deque\ndef solve():\n    input = sys.stdin.read().split()\n    n = int(input[0])\n    edges = [(int(input[2*i+1]), int(input[2*i+2])) for i in range(n-1)]\n    # Create adjacency list\n    adj = [[] for _ in range(n+1)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    # BFS to find maximum distance from vertex 1\n    max_distance = 0\n    queue = deque([(1, 0)])\n    visited = [False] * (n+1)\n    visited[1] = True\n    while queue:\n        node, dist = queue.popleft()\n        max_distance = max(max_distance, dist)\n        for neighbor in adj[node]:\n            if not visited[neighbor]:\n                visited[neighbor] = True\n                queue.append((neighbor, dist + 1))\n    print(max_distance)\n\nsolve()",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Дерево из одной вершины",
+      "kind": "input",
+      "content": "1\n"
+     },
+     {
+      "name": "Линейное дерево",
+      "kind": "generator",
+      "content": "print(10)\nfor i in range(1, 10):\n    print(i, i+1)"
+     },
+     {
+      "name": "Полное бинарное дерево",
+      "kind": "generator",
+      "content": "print(7)\nprint(1, 2)\nprint(1, 3)\nprint(2, 4)\nprint(2, 5)\nprint(3, 6)\nprint(3, 7)"
+     },
+     {
+      "name": "Звезда (все ребра идут от корня)",
+      "kind": "generator",
+      "content": "print(6)\nfor i in range(2, 7):\n    print(1, i)"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4",
+     "Расхождение найдено на случайном тесте #15"
+    ]
+   },
+   "attempts": [
+    "Дерево из одной вершины: no_diff",
+    "Линейное дерево: no_diff",
+    "Полное бинарное дерево: no_diff",
+    "Звезда (все ребра идут от корня): no_diff",
+    "Случайные малые тесты (15 шт.): re"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "100000\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n10 11\n11 12\n12 13\n13 14\n14 15\n15 16\n16 17\n17 18\n18 19\n19 20\n20 21\n21 22\n22 23\n23 24\n24 25\n25 26\n26 27\n27 28\n28 29\n29 30\n30 31\n31 32\n32 33\n33 34\n34 35\n35 36\n36 37\n37 38\n38 39\n39 40\n40 41\n41 42\n42 43\n43 44\n44 45\n45 46\n46 47\n47 48\n48 49\n49 50\n50 51\n51 52\n52 5",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "tree_depth",
+   "title": "Глубина дерева",
+   "lang": "python",
+   "control": false,
+   "bug": "RE: рекурсия на цепочке из 10^5 вершин",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 35,
+   "note": "",
+   "seconds": 45.4,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 * int(input[0]) - 1:\n        return False\n    n = int(input[0])\n    if not (1 <= n <= 10**5):\n        return False\n    edges = set()\n    for i in range(n - 1):\n        u = int(input[2*i + 1])\n        v = int(input[2*i + 2])\n        if not (1 <= u <= n and 1 <= v <= n):\n            return False\n        # Check for duplicate edges\n        edge = frozenset([u, v])\n        if edge in edges:\n            return False\n        edges.add(edge)\n    # Verify it's a tree (connected and has exactly n-1 edges)\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u - 1].append(v - 1)\n        adj[v - 1].append(u - 1)\n    visited = [False] * n\n    def dfs(v):\n        visited[v] = True\n        for neighbor in adj[v]:\n            if not visited[neighbor]:\n                dfs(neighbor)\n    dfs(0)\n    return all(visited)\nif not validate():\n    exit(1)",
+    "reference_code": "from collections import deque\nimport sys\ninput = sys.stdin.read\n\ndef solve(n, edges):\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u - 1].append(v - 1)\n        adj[v - 1].append(u - 1)\n\n    # BFS from vertex 0 to find maximum distance\n    max_distance = 0\n    queue = deque([(0, 0)])  # (current_vertex, current_distance)\n    visited = [False] * n\n    visited[0] = True\n\n    while queue:\n        vertex, dist = queue.popleft()\n        max_distance = max(max_distance, dist)\n        for neighbor in adj[vertex]:\n            if not visited[neighbor]:\n                visited[neighbor] = True\n                queue.append((neighbor, dist + 1))\n\n    print(max_distance)\n\n# Read input\ndata = input().strip().split()\nn = int(data[0])\nedges = [(int(data[i]), int(data[i+1])) for i in range(1, 2*n-1, 2)]\nsolve(n, edges)",
+    "rejected_samples": [
+     "100000\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n10 11\n11 12\n12 13\n13 14\n14 15\n15 16\n16 17\n17 18\n18 19\n19 20\n20 21\n21 22\n22 23\n23 24\n24 25\n25 26\n26 27\n27 28\n28 29\n29 30\n30 31\n31 32\n32 33\n33 34\n34 35\n35 36\n36 37\n37 38\n38 39\n39 40\n40 41\n41 42\n42 43\n43 44\n44 45\n45 46\n46 47\n47 48\n48 49\n49 50\n50 51\n51 52\n52 53\n53 54\n54 55\n55 56\n56 57\n57 58\n58 59\n59 60\n60 61\n61 62\n62 63\n63 64\n64 65\n65 66\n66 67\n67 68\n68 69\n69",
+     "18\n1 2\n2 3\n1 4\n1 5\n1 6\n1 7\n1 8\n1 9\n1 10\n8 11\n1 12\n1 13\n1 14\n1 15\n11 16\n16 17\n11 1\n",
+     "31\n1 2\n1 3\n3 4\n1 5\n1 6\n1 7\n4 8\n1 9\n1 10\n1 11\n1 12\n1 13\n1 14\n5 15\n1 16\n10 17\n1 18\n1 19\n1 20\n1 21\n3 22\n1 23\n1 24\n17 25\n1 26\n14 27\n1 28\n14 29\n1 30\n19 15\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Тест на одно ребро",
+      "kind": "input",
+      "content": "2\n1 2"
+     },
+     {
+      "name": "Цепочка вершин",
+      "kind": "generator",
+      "content": "print('10')\nfor i in range(1, 10):\n    print(i, i+1)"
+     },
+     {
+      "name": "Полное бинарное дерево",
+      "kind": "generator",
+      "content": "print('15')\nfor i in range(1, 8):\n    print(i, 2*i)\n    print(i, 2*i+1)"
+     },
+     {
+      "name": "Дерево с одним листом",
+      "kind": "input",
+      "content": "2\n1 2"
+     },
+     {
+      "name": "Большое дерево с максимальной глубиной",
+      "kind": "generator",
+      "content": "print('100000')\nfor i in range(1, 100000):\n    print(i, i+1)"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 5",
+     "Генератор выдал 54 невалидных тестов из 300"
+    ]
+   },
+   "attempts": [
+    "Тест на одно ребро: no_diff",
+    "Цепочка вершин: no_diff",
+    "Полное бинарное дерево: no_diff",
+    "Дерево с одним листом: no_diff",
+    "Большое дерево с максимальной глубиной: invalid",
+    "Случайные малые тесты (300 шт.): no_diff"
+   ],
+   "invalid": 216,
+   "unvalidated": false,
+   "outcome": "MISSED",
+   "run": 3
+  },
+  {
+   "id": "lcm_overflow",
+   "title": "НОК двух чисел",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: a*b переполняет int до расширения",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 21.7,
+   "debug": {
+    "constraints": "Two integers a and b where 1 ≤ a, b ≤ 10^9.",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\na, b = map(int, input().strip().split())\nif not (1 <= a <= 10**9 and 1 <= b <= 10**9):\n    print('Constraint violation', file=sys.stderr)\n    exit(1)",
+    "reference_code": "import math\nimport sys\n\ninput_data = sys.stdin.read().strip()\na, b = map(int, input_data.split())\nprint(math.lcm(a, b))",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение при умножении",
+      "kind": "input",
+      "content": "1000000000 1000000000"
+     },
+     {
+      "name": "Тест минимальных входных значений",
+      "kind": "input",
+      "content": "1 1"
+     },
+     {
+      "name": "Одинаковые большие числа",
+      "kind": "input",
+      "content": "999999999 999999999"
+     },
+     {
+      "name": "Последовательные большие числа",
+      "kind": "input",
+      "content": "1000000000 999999999"
+     },
+     {
+      "name": "Большие взаимно простые числа",
+      "kind": "input",
+      "content": "1000000007 1000000009"
+     },
+     {
+      "name": "Число и единица",
+      "kind": "input",
+      "content": "1 1000000000"
+     },
+     {
+      "name": "Средние значения",
+      "kind": "input",
+      "content": "123456789 987654321"
+     },
+     {
+      "name": "Различные степени двойки",
+      "kind": "input",
+      "content": "512 1024"
+     }
+    ],
+    "logs": [
+     "Ограничения: Two integers a and b where 1 ≤ a, b ≤ 10^9.",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Переполнение при умножении"
+    ]
+   },
+   "attempts": [
+    "Переполнение при умножении: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1000000000 1000000000",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "lcm_overflow",
+   "title": "НОК двух чисел",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: a*b переполняет int до расширения",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 14.1,
+   "debug": {
+    "constraints": "Two integers a and b where 1 ≤ a, b ≤ 10^9.",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\na, b = map(int, input().strip().split())\nif not (1 <= a <= 10**9 and 1 <= b <= 10**9):\n    print('Constraint violation', file=sys.stderr)\n    exit(1)",
+    "reference_code": "import math\nimport sys\n\ninput_line = sys.stdin.readline().strip()\na, b = map(int, input_line.split())\nprint(math.lcm(a, b))",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение при умножении",
+      "kind": "input",
+      "content": "1000000000 1000000000"
+     },
+     {
+      "name": "Числа равны единице",
+      "kind": "input",
+      "content": "1 1"
+     },
+     {
+      "name": "Одинаковые большие числа",
+      "kind": "input",
+      "content": "999999999 999999999"
+     },
+     {
+      "name": "Большие взаимно простые числа",
+      "kind": "input",
+      "content": "1000000000 999999999"
+     },
+     {
+      "name": "Последовательные числа",
+      "kind": "input",
+      "content": "1000000000 1000000001"
+     },
+     {
+      "name": "Большое число и единица",
+      "kind": "input",
+      "content": "1000000000 1"
+     },
+     {
+      "name": "Различные степени двойки",
+      "kind": "input",
+      "content": "512 1024"
+     },
+     {
+      "name": "Большие составные числа",
+      "kind": "input",
+      "content": "987654321 876543210"
+     }
+    ],
+    "logs": [
+     "Ограничения: Two integers a and b where 1 ≤ a, b ≤ 10^9.",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Переполнение при умножении"
+    ]
+   },
+   "attempts": [
+    "Переполнение при умножении: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1000000000 1000000000",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "lcm_overflow",
+   "title": "НОК двух чисел",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: a*b переполняет int до расширения",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 16.5,
+   "debug": {
+    "constraints": "Two integers a and b where 1 ≤ a, b ≤ 10^9.",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\na, b = map(int, input().strip().split())\nif not (1 <= a <= 10**9 and 1 <= b <= 10**9):\n    sys.exit(1)\nsys.exit(0)",
+    "reference_code": "import math\nimport sys\n\ninput_line = sys.stdin.readline().strip()\na, b = map(int, input_line.split())\nprint(math.lcm(a, b))",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Переполнение при умножении",
+      "kind": "input",
+      "content": "1000000000 1000000000"
+     },
+     {
+      "name": "Граничные случаи минимальных входных значений",
+      "kind": "input",
+      "content": "1 1"
+     },
+     {
+      "name": "Числа равны",
+      "kind": "input",
+      "content": "123456789 123456789"
+     },
+     {
+      "name": "Большие взаимно простые числа",
+      "kind": "input",
+      "content": "999999937 999999967"
+     }
+    ],
+    "logs": [
+     "Ограничения: Two integers a and b where 1 ≤ a, b ≤ 10^9.",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4",
+     "Контртест найден по гипотезе: Переполнение при умножении"
+    ]
+   },
+   "attempts": [
+    "Переполнение при умножении: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1000000000 1000000000",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "nonneg_mod",
+   "title": "Неотрицательный остаток",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: отрицательный остаток в C++",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 16.7,
+   "debug": {
+    "constraints": "|a| ≤ 10^9, 1 ≤ m ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\n\ndef validate():\n    try:\n        # Read two integers separated by space\n        a_str, m_str = input().strip().split()\n        a = int(a_str)\n        m = int(m_str)\n\n        # Check constraints\n        if abs(a) > 10**9 or m < 1 or m > 10**9:\n            return False\n        return True\n    except Exception:\n        return False\n\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\n\n# Read input values\nline = sys.stdin.readline().strip().split()\na = int(line[0])\nm = int(line[1])\n\n# Calculate remainder in range [0, m-1]\nresult = a % m\n\n# Print result\nprint(result)",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Отрицательное a",
+      "kind": "input",
+      "content": "-1 3"
+     },
+     {
+      "name": "Максимальное положительное a",
+      "kind": "input",
+      "content": "1000000000 7"
+     },
+     {
+      "name": "Минимальное m",
+      "kind": "input",
+      "content": "5 1"
+     },
+     {
+      "name": "Большие числа",
+      "kind": "input",
+      "content": "999999999 999999999"
+     },
+     {
+      "name": "a кратно m",
+      "kind": "input",
+      "content": "10 5"
+     },
+     {
+      "name": "a меньше m",
+      "kind": "input",
+      "content": "2 5"
+     },
+     {
+      "name": "a равно нулю",
+      "kind": "input",
+      "content": "0 7"
+     },
+     {
+      "name": "m близко к максимуму",
+      "kind": "input",
+      "content": "1000000000 999999999"
+     }
+    ],
+    "logs": [
+     "Ограничения: |a| ≤ 10^9, 1 ≤ m ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Отрицательное a"
+    ]
+   },
+   "attempts": [
+    "Отрицательное a: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "-1 3",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "nonneg_mod",
+   "title": "Неотрицательный остаток",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: отрицательный остаток в C++",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 23.2,
+   "debug": {
+    "constraints": "|a| ≤ 10^9, 1 ≤ m ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\n\ndef validate():\n    try:\n        # Read two integers separated by space\n        a_str, m_str = input().strip().split()\n        a = int(a_str)\n        m = int(m_str)\n\n        # Check constraints\n        if abs(a) > 10**9 or m < 1 or m > 10**9:\n            return False\n        return True\n    except Exception:\n        return False\n\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\n\n# Read input values\nline = sys.stdin.readline().strip().split()\na = int(line[0])\nm = int(line[1])\n\n# Calculate remainder in range [0, m-1]\nresult = a % m\n\n# Print result\nprint(result)",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Отрицательное число a",
+      "kind": "input",
+      "content": "-1 5"
+     },
+     {
+      "name": "Максимальное положительное a",
+      "kind": "input",
+      "content": "1000000000 999999999"
+     },
+     {
+      "name": "Минимальное m",
+      "kind": "input",
+      "content": "10 1"
+     },
+     {
+      "name": "Большие числа",
+      "kind": "input",
+      "content": "999999999 999999999"
+     },
+     {
+      "name": "a кратно m",
+      "kind": "input",
+      "content": "100 25"
+     },
+     {
+      "name": "a меньше m",
+      "kind": "input",
+      "content": "3 10"
+     },
+     {
+      "name": "a равно m",
+      "kind": "input",
+      "content": "5 5"
+     },
+     {
+      "name": "Различные комбинации больших чисел",
+      "kind": "input",
+      "content": "999999999 500000000"
+     }
+    ],
+    "logs": [
+     "Ограничения: |a| ≤ 10^9, 1 ≤ m ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Контртест найден по гипотезе: Отрицательное число a"
+    ]
+   },
+   "attempts": [
+    "Отрицательное число a: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "-1 5",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "nonneg_mod",
+   "title": "Неотрицательный остаток",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: отрицательный остаток в C++",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 14.2,
+   "debug": {
+    "constraints": "|a| ≤ 10^9, 1 ≤ m ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\n\ndef validate():\n    try:\n        # Read two integers separated by space\n        a_str, m_str = input().strip().split()\n        a = int(a_str)\n        m = int(m_str)\n\n        # Check constraints\n        if abs(a) > 10**9 or m < 1 or m > 10**9:\n            return False\n        return True\n    except Exception:\n        return False\n\nif not validate():\n    sys.exit(1)",
+    "reference_code": "import sys\n\n# Read input values\na, m = map(int, input().strip().split())\n\n# Calculate remainder in range [0, m-1]\nresult = a % m\n\n# Print result\nprint(result)",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Отрицательное a",
+      "kind": "input",
+      "content": "-1 5"
+     },
+     {
+      "name": "Максимальное положительное a",
+      "kind": "input",
+      "content": "1000000000 7"
+     },
+     {
+      "name": "Минимальное m",
+      "kind": "input",
+      "content": "10 1"
+     },
+     {
+      "name": "Большие числа",
+      "kind": "input",
+      "content": "999999999 999999999"
+     },
+     {
+      "name": "a равно m",
+      "kind": "input",
+      "content": "5 5"
+     },
+     {
+      "name": "a меньше m",
+      "kind": "input",
+      "content": "3 7"
+     },
+     {
+      "name": "Большое отрицательное a",
+      "kind": "input",
+      "content": "-999999999 10"
+     }
+    ],
+    "logs": [
+     "Ограничения: |a| ≤ 10^9, 1 ≤ m ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 7",
+     "Контртест найден по гипотезе: Отрицательное a"
+    ]
+   },
+   "attempts": [
+    "Отрицательное a: wa"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "-1 5",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "max_element",
+   "title": "Максимум массива (КОНТРОЛЬНАЯ, без ошибки)",
+   "lang": "python",
+   "control": true,
+   "bug": "нет — решение верное",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 6,
+   "note": "",
+   "seconds": 27.2,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    if len(data) != int(data[0]) + 1:\n        print('Wrong number of elements')\n        exit(1)\n    n = int(data[0])\n    if not (1 <= n <= 10**5):\n        print(f'n={n} out of range')\n        exit(1)\n    try:\n        arr = list(map(int, data[1:]))\n    except ValueError:\n        print('Non-integer value found')\n        exit(1)\n    for x in arr:\n        if abs(x) > 10**9:\n            print(f'Value {x} exceeds allowed absolute value')\n            exit(1)\n    exit(0)\nif __name__ == '__main__':\n    main()",
+    "reference_code": "import sys\ndef solve(n, arr):\n    return max(arr)\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    n = int(data[0])\n    arr = list(map(int, data[1:]))\n    result = solve(n, arr)\n    print(result)\nif __name__ == '__main__':\n    main()",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Один элемент",
+      "kind": "input",
+      "content": "1\n10"
+     },
+     {
+      "name": "Все элементы равны",
+      "kind": "input",
+      "content": "3\n5 5 5"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "4\n-10 -20 -30 -40"
+     },
+     {
+      "name": "Максимальное значение",
+      "kind": "input",
+      "content": "1\n1000000000"
+     },
+     {
+      "name": "Минимальное значение",
+      "kind": "input",
+      "content": "1\n-1000000000"
+     },
+     {
+      "name": "Большие данные",
+      "kind": "generator",
+      "content": "print('100000')\nprint(' '.join(str(i) for i in range(100000)))"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 6",
+     "Все случайные тесты отбракованы валидатором; стресс-тест прерван",
+     "Генератор выдал 12 невалидных тестов из 12"
+    ]
+   },
+   "attempts": [
+    "Один элемент: no_diff",
+    "Все элементы равны: no_diff",
+    "Отрицательные числа: no_diff",
+    "Максимальное значение: no_diff",
+    "Минимальное значение: no_diff",
+    "Большие данные: no_diff",
+    "Случайные малые тесты (12 шт.): no_diff"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "outcome": "OK",
+   "run": 1
+  },
+  {
+   "id": "max_element",
+   "title": "Максимум массива (КОНТРОЛЬНАЯ, без ошибки)",
+   "lang": "python",
+   "control": true,
+   "bug": "нет — решение верное",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 33,
+   "note": "",
+   "seconds": 30.0,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    if len(data) != int(data[0]) + 1:\n        print('Wrong number of elements')\n        exit(1)\n    n = int(data[0])\n    if not (1 <= n <= 10**5):\n        print(f'n out of range: {n}')\n        exit(1)\n    try:\n        arr = list(map(int, data[1:]))\n    except ValueError:\n        print('Non-integer value found')\n        exit(1)\n    for x in arr:\n        if abs(x) > 10**9:\n            print(f'Value out of range: {x}')\n            exit(1)\n    exit(0)\nif __name__ == '__main__':\n    main()",
+    "reference_code": "import sys\ndef solve(arr):\n    return max(arr)\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    n = int(data[0])\n    arr = list(map(int, data[1:]))\n    result = solve(arr)\n    print(result)\nif __name__ == '__main__':\n    main()",
+    "rejected_samples": [
+     "3\n722851096 -452243426 100000000 -452243426\n",
+     "4\n-719919180 296908414 247370366 -1000000000 -1000000000\n",
+     "4\n548801510 -667199571 -1000000000 971293444 -1000000000\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Тест на минимальный размер входных данных",
+      "kind": "input",
+      "content": "1\n1"
+     },
+     {
+      "name": "Тест на отрицательные числа",
+      "kind": "input",
+      "content": "3\n-1 -2 -3"
+     },
+     {
+      "name": "Тест на одинаковые элементы",
+      "kind": "input",
+      "content": "5\n10 10 10 10 10"
+     },
+     {
+      "name": "Тест на максимальное значение элемента",
+      "kind": "input",
+      "content": "1\n1000000000"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4"
+    ]
+   },
+   "attempts": [
+    "Тест на минимальный размер входных данных: no_diff",
+    "Тест на отрицательные числа: no_diff",
+    "Тест на одинаковые элементы: no_diff",
+    "Тест на максимальное значение элемента: no_diff",
+    "Случайные малые тесты (300 шт.): no_diff"
+   ],
+   "invalid": 271,
+   "unvalidated": false,
+   "outcome": "OK",
+   "run": 2
+  },
+  {
+   "id": "max_element",
+   "title": "Максимум массива (КОНТРОЛЬНАЯ, без ошибки)",
+   "lang": "python",
+   "control": true,
+   "bug": "нет — решение верное",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 165,
+   "note": "",
+   "seconds": 38.3,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    n = int(data[0])\n    if not (1 <= n <= 10**5):\n        print('Invalid n')\n        exit(1)\n    if len(data) != n + 1:\n        print('Incorrect number of elements')\n        exit(1)\n    try:\n        arr = list(map(int, data[1:]))\n    except ValueError:\n        print('Non-integer value found')\n        exit(1)\n    for x in arr:\n        if abs(x) > 10**9:\n            print(f'Value out of range: {x}')\n            exit(1)\n    exit(0)\nif __name__ == '__main__':\n    main()",
+    "reference_code": "import sys\ndef solve(arr):\n    return max(arr)\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    n = int(data[0])\n    arr = list(map(int, data[1:]))\n    result = solve(arr)\n    print(result)\nif __name__ == '__main__':\n    main()",
+    "rejected_samples": [
+     "1\n-1000000000 897110090\n",
+     "4\n-1 -1000000000 100000000 0 96744405\n",
+     "10\n1000000000 -1000000000 0 1000000000 -1 -1000000000 -1000000000 -100000000 100000000 1 815754556\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Минимальное n",
+      "kind": "input",
+      "content": "1\n10"
+     },
+     {
+      "name": "Все элементы равны",
+      "kind": "input",
+      "content": "5\n10 10 10 10 10"
+     },
+     {
+      "name": "Отрицательные числа",
+      "kind": "input",
+      "content": "3\n-10 -20 -30"
+     },
+     {
+      "name": "Максимально большие значения",
+      "kind": "input",
+      "content": "2\n1000000000 -1000000000"
+     },
+     {
+      "name": "Большое количество элементов",
+      "kind": "generator",
+      "content": "print('100000')\nprint(' '.join(str(i) for i in range(100000)))"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, |a_i| ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 5"
+    ]
+   },
+   "attempts": [
+    "Минимальное n: no_diff",
+    "Все элементы равны: no_diff",
+    "Отрицательные числа: no_diff",
+    "Максимально большие значения: no_diff",
+    "Большое количество элементов: no_diff",
+    "Случайные малые тесты (300 шт.): no_diff"
+   ],
+   "invalid": 140,
+   "unvalidated": false,
+   "outcome": "OK",
+   "run": 3
+  },
+  {
+   "id": "segments_union",
+   "title": "Компоненты объединения отрезков",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: отрезки, касающиеся в точке, считаются разными",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 0,
+   "note": "ни один тест не прошёл валидатор (отбраковано 20)",
+   "seconds": 28.6,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 + 2 * int(input[0]):\n        return False\n    try:\n        n = int(input[0])\n        if not (1 <= n <= 10**5):\n            return False\n        idx = 1\n        for _ in range(n):\n            l = int(input[idx])\n            r = int(input[idx+1])\n            if not (0 <= l <= r <= 10**9):\n                return False\n            idx += 2\n        return True\n    except ValueError:\n        return False\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\ninput = sys.stdin.read().split()\nn = int(input[0])\nsegments = []\nidx = 1\nfor _ in range(n):\n    segments.append((int(input[idx]), int(input[idx+1])))\n    idx += 2\n# Sort by left endpoint\nsegments.sort(key=lambda x: x[0])\nconnected_components = 1\nprev_l, prev_r = segments[0]\nfor curr_l, curr_r in segments[1:]:\n    # If current segment overlaps with previous one\n    if curr_l <= prev_r:\n        # Merge them by updating right endpoint\n        prev_r = max(prev_r, curr_r)\n    else:\n        # New component found\n        connected_components += 1\n        prev_l, prev_r = curr_l, curr_r\nprint(connected_components)",
+    "rejected_samples": [
+     "3\n0 1\n2 3\n4 5",
+     "3\n1 5\n2 4\n3 5",
+     "3\n1 2\n2 3\n3 4"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие перекрытий",
+      "kind": "input",
+      "content": "3\n0 1\n2 3\n4 5"
+     },
+     {
+      "name": "Полное перекрытие",
+      "kind": "input",
+      "content": "3\n1 5\n2 4\n3 5"
+     },
+     {
+      "name": "Касание границ",
+      "kind": "input",
+      "content": "3\n1 2\n2 3\n3 4"
+     },
+     {
+      "name": "Один сегмент",
+      "kind": "input",
+      "content": "1\n0 0"
+     },
+     {
+      "name": "Максимальная длина сегмента",
+      "kind": "input",
+      "content": "1\n0 1000000000"
+     },
+     {
+      "name": "Повторяющиеся сегменты",
+      "kind": "input",
+      "content": "3\n1 2\n1 2\n1 2"
+     },
+     {
+      "name": "Альтернативное касание",
+      "kind": "input",
+      "content": "3\n1 2\n2 2\n2 3"
+     },
+     {
+      "name": "Большое число сегментов",
+      "kind": "generator",
+      "content": "print(100000)\nfor i in range(100000):\n    print(i, i+1)"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Все случайные тесты отбракованы валидатором; стресс-тест прерван"
+    ]
+   },
+   "attempts": [
+    "Отсутствие перекрытий: invalid",
+    "Полное перекрытие: invalid",
+    "Касание границ: invalid",
+    "Один сегмент: invalid",
+    "Максимальная длина сегмента: invalid",
+    "Повторяющиеся сегменты: invalid",
+    "Альтернативное касание: invalid",
+    "Большое число сегментов: invalid",
+    "Случайные малые тесты (12 шт.): no_diff"
+   ],
+   "invalid": 20,
+   "unvalidated": false,
+   "outcome": "MISSED",
+   "run": 1
+  },
+  {
+   "id": "segments_union",
+   "title": "Компоненты объединения отрезков",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: отрезки, касающиеся в точке, считаются разными",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 0,
+   "note": "ни один тест не прошёл валидатор (отбраковано 20)",
+   "seconds": 31.4,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 + 2 * int(input[0]):\n        return False\n    try:\n        n = int(input[0])\n        if not (1 <= n <= 10**5):\n            return False\n        idx = 1\n        for _ in range(n):\n            l = int(input[idx])\n            r = int(input[idx+1])\n            if not (0 <= l <= r <= 10**9):\n                return False\n            idx += 2\n        return True\n    except ValueError:\n        return False\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\nfrom typing import List, Tuple\n\ndef count_connected_components(segments: List[Tuple[int, int]]) -> int:\n    # Sort segments by left endpoint\n    segments.sort(key=lambda x: x[0])\n    components = 0\n    current_end = None\n\n    for l, r in segments:\n        # If there's no overlap with previous segment\n        if current_end is None or l > current_end:\n            components += 1\n            current_end = r\n        else:\n            # Merge overlapping segments\n            current_end = max(current_end, r)\n\n    return components\n\ndef main():\n    input = sys.stdin.read().strip().split('\\n')\n    n = int(input[0])\n    segments = []\n\n    for i in range(1, n + 1):\n        l, r = map(int, input[i].split())\n        segments.append((l, r))\n\n    result = count_connected_components(segments)\n    print(result)\n\nif __name__ == \"__main__\":\n    main()",
+    "rejected_samples": [
+     "3\n0 1\n2 3\n4 5",
+     "3\n1 5\n2 4\n3 5",
+     "3\n1 2\n2 3\n3 4"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие перекрытий",
+      "kind": "input",
+      "content": "3\n0 1\n2 3\n4 5"
+     },
+     {
+      "name": "Полное перекрытие",
+      "kind": "input",
+      "content": "3\n1 5\n2 4\n3 5"
+     },
+     {
+      "name": "Касание границ",
+      "kind": "input",
+      "content": "3\n1 2\n2 3\n3 4"
+     },
+     {
+      "name": "Один сегмент",
+      "kind": "input",
+      "content": "1\n0 0"
+     },
+     {
+      "name": "Максимальная длина сегмента",
+      "kind": "input",
+      "content": "1\n0 1000000000"
+     },
+     {
+      "name": "Сегменты в обратном порядке",
+      "kind": "input",
+      "content": "3\n3 5\n1 4\n0 2"
+     },
+     {
+      "name": "Повторяющиеся сегменты",
+      "kind": "input",
+      "content": "3\n1 2\n1 2\n1 2"
+     },
+     {
+      "name": "Большое количество сегментов",
+      "kind": "generator",
+      "content": "print(100000)\nfor i in range(100000):\n    print(i, i+1)"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Все случайные тесты отбракованы валидатором; стресс-тест прерван"
+    ]
+   },
+   "attempts": [
+    "Отсутствие перекрытий: invalid",
+    "Полное перекрытие: invalid",
+    "Касание границ: invalid",
+    "Один сегмент: invalid",
+    "Максимальная длина сегмента: invalid",
+    "Сегменты в обратном порядке: invalid",
+    "Повторяющиеся сегменты: invalid",
+    "Большое количество сегментов: invalid",
+    "Случайные малые тесты (12 шт.): no_diff"
+   ],
+   "invalid": 20,
+   "unvalidated": false,
+   "outcome": "MISSED",
+   "run": 2
+  },
+  {
+   "id": "segments_union",
+   "title": "Компоненты объединения отрезков",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: отрезки, касающиеся в точке, считаются разными",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 0,
+   "note": "ни один тест не прошёл валидатор (отбраковано 19)",
+   "seconds": 33.3,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 + 2 * int(input[0]):\n        return False\n    try:\n        n = int(input[0])\n        if not (1 <= n <= 10**5):\n            return False\n        idx = 1\n        for _ in range(n):\n            l = int(input[idx])\n            r = int(input[idx+1])\n            if not (0 <= l <= r <= 10**9):\n                return False\n            idx += 2\n        return True\n    except ValueError:\n        return False\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\nfrom typing import List, Tuple\n\ndef count_connected_components(segments: List[Tuple[int, int]]) -> int:\n    # Sort segments by left endpoint\n    segments.sort(key=lambda x: x[0])\n\n    # Initialize variables\n    merged_count = 0\n    current_end = None\n\n    # Process each segment\n    for l, r in segments:\n        # If there's no overlap, increment component count\n        if current_end is None or current_end < l:\n            merged_count += 1\n            current_end = r\n        # Update end point if necessary\n        elif r > current_end:\n            current_end = r\n\n    return merged_count\n\n# Read input\ninput_data = sys.stdin.read().strip().split('\\n')\nn = int(input_data[0])\nsegments = []\nfor i in range(1, n + 1):\n    l, r = map(int, input_data[i].split())\n    segments.append((l, r))\n\n# Calculate and print result\nresult = count_connected_components(segments)\nsys.stdout.write(str(result) + '\\n')",
+    "rejected_samples": [
+     "3\n0 1\n2 3\n4 5",
+     "3\n1 5\n2 4\n3 5",
+     "3\n1 2\n2 3\n3 4"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие перекрытий",
+      "kind": "input",
+      "content": "3\n0 1\n2 3\n4 5"
+     },
+     {
+      "name": "Полное перекрытие",
+      "kind": "input",
+      "content": "3\n1 5\n2 4\n3 5"
+     },
+     {
+      "name": "Касание границ",
+      "kind": "input",
+      "content": "3\n1 2\n2 3\n3 4"
+     },
+     {
+      "name": "Один сегмент",
+      "kind": "input",
+      "content": "1\n0 0"
+     },
+     {
+      "name": "Максимальная длина сегмента",
+      "kind": "input",
+      "content": "1\n0 1000000000"
+     },
+     {
+      "name": "Сегменты одинаковой длины",
+      "kind": "input",
+      "content": "3\n5 5\n5 5\n5 5"
+     },
+     {
+      "name": "Альтернативное полное перекрытие",
+      "kind": "input",
+      "content": "4\n10 20\n15 18\n12 17\n14 19"
+     }
+    ],
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 7",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Все случайные тесты отбракованы валидатором; стресс-тест прерван"
+    ]
+   },
+   "attempts": [
+    "Отсутствие перекрытий: invalid",
+    "Полное перекрытие: invalid",
+    "Касание границ: invalid",
+    "Один сегмент: invalid",
+    "Максимальная длина сегмента: invalid",
+    "Сегменты одинаковой длины: invalid",
+    "Альтернативное полное перекрытие: invalid",
+    "Случайные малые тесты (12 шт.): no_diff"
+   ],
+   "invalid": 19,
+   "unvalidated": false,
+   "outcome": "MISSED",
+   "run": 3
+  }
+ ]
+}

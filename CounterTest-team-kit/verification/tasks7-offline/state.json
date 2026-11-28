@@ -1,0 +1,63 @@
+{
+  "mode": "offline_profiles",
+  "entries": {
+    "7-2": {
+      "status": "done",
+      "result": {
+        "found": true,
+        "verified": true,
+        "verdict": "WA",
+        "inputSha256": "a83464922e2c7a2ef36e7deb77ae44f5e2f9386a458c6a19fa807495522e6044",
+        "inputBytes": 10,
+        "input": "4\n4 4 2 2\n",
+        "inputTruncated": false,
+        "expected": "0 1 1 2\n1 0 2 1\n1 0 0 1\n0 1 1 0\n",
+        "actual": "0 1 2 2 \n1 0 1 1 \n0 1 0 1 \n0 1 1 0 \n",
+        "attempts": [
+          {
+            "name": "exhaustive feasible scores n=4",
+            "kind": "offline_profiles",
+            "status": "wa"
+          }
+        ],
+        "tests": 21,
+        "timeMs": 1366
+      },
+      "error": null,
+      "case": "exhaustive feasible scores n=4",
+      "observed_peak_rss_bytes": 458752
+    },
+    "7-5": {
+      "status": "done",
+      "result": {
+        "found": true,
+        "verified": true,
+        "verdict": "WA",
+        "inputSha256": "30c2a69e23716b93972ea040909d5c5199dc9e4f9456352e7ee2ad096fd6d005",
+        "inputBytes": 20,
+        "input": "8\n10 10 6 6 6 6 6 6\n",
+        "inputTruncated": false,
+        "expected": "0 1 1 2 1 2 1 2\n1 0 2 1 2 1 2 1\n1 0 0 1 1 1 1 1\n0 1 1 0 1 1 1 1\n1 0 1 1 0 1 1 1\n0 1 1 1 1 0 1 1\n1 0 1 1 1 1 0 1\n0 1 1 1 1 1 1 0\n",
+        "actual": "0 0 0 2 2 2 2 2 \n2 0 2 1 1 1 1 1 \n2 0 0 1 1 1 1 1 \n0 1 1 0 1 1 1 1 \n0 1 1 1 0 1 1 1 \n0 1 1 1 1 0 1 1 \n0 1 1 1 1 1 0 1 \n0 1 1 1 1 1 1 0 \n",
+        "attempts": [
+          {
+            "name": "constructed tournament seed 88",
+            "kind": "offline_profiles",
+            "status": "wa"
+          }
+        ],
+        "tests": 130,
+        "timeMs": 5873
+      },
+      "error": null,
+      "case": "constructed tournament seed 88",
+      "observed_peak_rss_bytes": 327680
+    }
+  },
+  "cases_by_task": {
+    "7": 130
+  },
+  "rejected_by_task": {
+    "7": 0
+  }
+}

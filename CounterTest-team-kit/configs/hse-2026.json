@@ -1,0 +1,107 @@
+{
+  "description": "Limits and checker settings for the supplied HSE 2026 online dataset. No countertests are hardcoded.",
+  "tasks": {
+    "1": {
+      "statement_sha256": "a29657f6dacb5d3a33e0d3cdc45bf3ebd2ea1e4c17375d4288c34a0f0afc50cb",
+      "time_limit_s": 2.0,
+      "multiple_answers": false,
+      "validator_code": "import sys\nd=sys.stdin.read().split()\ntry:\n    a=list(map(int,d))\nexcept ValueError:\n    sys.exit(1)\nsys.exit(0 if len(a)==5 and all(1<=v<=10**6 for v in a) else 1)\n",
+      "exhaustive_bounds": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "checker": "tokens",
+      "tle_threshold_s": 4
+    },
+    "10": {
+      "statement_sha256": "92b77944172a90c6df1f66d722d87701148ce5be2aa2547ba0c1c0837d3eb317",
+      "time_limit_s": 2,
+      "tle_threshold_s": 4,
+      "checker": "tokens",
+      "multiple_answers": false,
+      "validator_code": "import sys\ns=sys.stdin.read().strip().splitlines();n,x,y=map(int,s[0].split())\nassert 1<=n<=90000 and abs(x)<=10000 and abs(y)<=10000 and len(s)==n+1\nfor row in s[1:]:\n a,b=map(int,row.split());assert abs(a)<=10000 and abs(b)<=10000\n"
+    },
+    "2": {
+      "statement_sha256": "0b6786afc24eba52caaf4cb1970e7133ef9731e1a25ed6a134c376ea7669a72a",
+      "time_limit_s": 2,
+      "checker": "tokens",
+      "multiple_answers": false,
+      "validator_code": "import sys\ns=sys.stdin.read().strip().splitlines()\nassert len(s)==2 and all(len(x.split())==1 for x in s)\na,b=map(int,s)\nassert 1<=a<=10**9 and 1<=b<=10**9\n",
+      "tle_threshold_s": 4
+    },
+    "3": {
+      "statement_sha256": "fc74c187321bb4ebe91324e5f650bf33ccdbec73249db4f8e274c69e5d916396",
+      "time_limit_s": 0.5,
+      "checker": "file_manager",
+      "multiple_answers": true,
+      "validator_code": "import sys,re\ns=sys.stdin.read().strip().splitlines()\nn=int(s[0]);assert 1<=n<=1000 and len(s)==n+3\nnames=s[1:n+1]\nassert len(set(names))==n and all(1<=len(x)<=2000 and re.fullmatch('[a-z]+',x) for x in names)\nk=int(s[n+1]);targets=list(map(int,s[n+2].split()))\nassert 1<=k<=10 and len(targets)==k and all(1<=x<=n for x in targets)\n",
+      "tle_threshold_s": 0.5
+    },
+    "4": {
+      "statement_sha256": "4516173f6115730d9943110547894b76ed39b67169a07d46e36704842a328f11",
+      "time_limit_s": 2,
+      "checker": "tokens",
+      "multiple_answers": false,
+      "validator_code": "import sys\ns=sys.stdin.read().strip().splitlines()\nassert len(s)==3\nn,m=map(int,s[0].split())\nw=list(map(int,s[1].split()));c=list(map(int,s[2].split()))\nassert 1<=n<=100 and 1<=m<=10000 and len(w)==n and len(c)==n\nassert all(1<=x<=100 for x in w+c)\n",
+      "tle_threshold_s": 4
+    },
+    "5": {
+      "statement_sha256": "1d4ea6ac4bd0dd10ae12e80413e56e6a79421ff725bb7316502305412915e81c",
+      "time_limit_s": 2,
+      "checker": "tokens",
+      "multiple_answers": false,
+      "validator_code": "import sys\ns=sys.stdin.read().strip().splitlines()\nn=int(s[0]);assert 1<=n<=1000 and len(s)==n+1\nfor line in s[1:]:\n a=list(map(int,line.split()));assert len(a)==4\n assert 0<=a[0]<=23 and 0<=a[2]<=23 and 0<=a[1]<=59 and 0<=a[3]<=59\n",
+      "tle_threshold_s": 4
+    },
+    "6": {
+      "statement_sha256": "839bacea006efc303b4ebca9d9c09fa57e57d9182bd83e59a9a0c4894fdb5142",
+      "time_limit_s": 2,
+      "tle_threshold_s": 4,
+      "checker": "tokens",
+      "multiple_answers": false,
+      "validator_code": "import sys\ns=sys.stdin.read().strip().splitlines();assert len(s)==2\nm=int(s[0]);a=list(map(int,s[1].split()))\nassert 1<=m<=10**9 and len(a)==31 and all(1<=v<=10**9 for v in a)\n"
+    },
+    "7": {
+      "statement_sha256": "407c28e1120bdf51209fc2ed821aa1c3a0a5f3458999b40de63bb82b40133cfb",
+      "time_limit_s": 2,
+      "tle_threshold_s": 4,
+      "checker": "tournament",
+      "multiple_answers": true,
+      "validator_code": "import sys\ns=sys.stdin.read().strip().splitlines();assert len(s)==2\nn=int(s[0]);a=list(map(int,s[1].split()))\nassert 1<=n<=100 and len(a)==n and all(0<=v<=2*(n-1) for v in a)\nassert a==sorted(a,reverse=True) and sum(a)==n*(n-1)\ntotal=0\nfor k,v in enumerate(reversed(a),1):\n total+=v;assert total>=k*(k-1)\n"
+    },
+    "8": {
+      "statement_sha256": "5945485e9df3258d5c97aef9327a3e80060e313297b5d578c28e34a42d198296",
+      "time_limit_s": 2,
+      "tle_threshold_s": 4,
+      "checker": "tokens",
+      "multiple_answers": false,
+      "validator_code": "import sys\ns=sys.stdin.read().strip().splitlines();n,m=map(int,s[0].split())\nassert 2<=n<=100000 and 1<=m<=100000 and len(s)==m+2\np=list(range(n));components=n\ndef root(x):\n while p[x]!=x:p[x]=p[p[x]];x=p[x]\n return x\nfor row in s[1:m+1]:\n a,b=map(int,row.split());assert 1<=a<=n and 1<=b<=n and a!=b\n x,y=root(a-1),root(b-1)\n if x!=y:p[x]=y;components-=1\nstart,end=map(int,s[-1].split());assert 1<=start<=n and 1<=end<=n and start!=end and components==1\n"
+    },
+    "9": {
+      "statement_sha256": "23b1a75f01a5f5d825094d316bcd6d153cf7d2675167880ecc35a391520c9eb7",
+      "time_limit_s": 2,
+      "tle_threshold_s": 4,
+      "checker": "tokens",
+      "multiple_answers": false,
+      "validator_code": "import sys,re\nraw=sys.stdin.buffer.read();assert len(raw)<=1000000\ns=raw.decode('ascii').strip().splitlines();n=int(s[0]);assert 1<=n<=1000000 and len(s)==n+1\nfor row in s[1:]:\n assert re.fullmatch(r'[+-]?[0-9]{1,5000}',row)\n"
+    }
+  }
+}

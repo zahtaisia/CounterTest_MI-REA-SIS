@@ -1,0 +1,212 @@
+{
+ "provider": "gigachat",
+ "model": "GigaChat-2-Pro",
+ "rows": [
+  {
+   "id": "sum_overflow",
+   "title": "Сумма массива",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: переполнение int",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 0,
+   "note": "",
+   "seconds": 38.7,
+   "attempts": [
+    "Переполнение при суммировании: invalid",
+    "Отрицательные числа: invalid",
+    "Минимальное количество элементов: invalid",
+    "Максимально допустимое число элементов: invalid",
+    "Чередующиеся положительные и отрицательные значения: invalid",
+    "Все элементы равны нулю: invalid",
+    "Альтернативное переполнение: invalid",
+    "Большие положительные и отрицательные числа: invalid",
+    "Случайные малые тесты (300 шт.): no_diff"
+   ],
+   "outcome": "MISSED",
+   "run": 1
+  },
+  {
+   "id": "max_subarray",
+   "title": "Максимальная сумма подотрезка",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: все числа отрицательные",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 18.0,
+   "attempts": [
+    "Отрицательные числа: wa"
+   ],
+   "test": "3\n-1 -2 -3",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "coin_greedy",
+   "title": "Размен монет",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: жадный алгоритм неверен",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 6,
+   "note": "",
+   "seconds": 24.9,
+   "attempts": [
+    "Отсутствие монеты номиналом 1: invalid",
+    "Монеты одного номинала: invalid",
+    "Максимальная сумма: invalid",
+    "Последовательность степеней двойки: no_diff",
+    "Случайные малые тесты (4 шт.): wa"
+   ],
+   "test": "4 311\n1 15 52 94\n",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "lower_bound",
+   "title": "Первый элемент не меньше x",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: граница поиска (ответ n+1)",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 0,
+   "note": "",
+   "seconds": 41.6,
+   "attempts": [
+    "Пограничный случай n=1: invalid",
+    "Все элементы равны x: invalid",
+    "Элементы меньше x: invalid",
+    "Элементы больше x: invalid",
+    "Большие значения элементов: invalid",
+    "Отрицательные числа: invalid",
+    "Последовательность одинаковых элементов: invalid",
+    "Большое количество элементов: invalid",
+    "Случайные малые тесты (300 шт.): no_diff"
+   ],
+   "outcome": "MISSED",
+   "run": 1
+  },
+  {
+   "id": "pairs_sum",
+   "title": "Пары с заданной суммой",
+   "lang": "cpp",
+   "control": false,
+   "bug": "TLE: O(n^2) при n до 5*10^5",
+   "claimed": "TLE",
+   "independent": "TLE",
+   "tests": 3,
+   "note": "",
+   "seconds": 35.5,
+   "attempts": [
+    "Переполнение при сложении: no_diff",
+    "Большие входные данные: tle"
+   ],
+   "test": "500000 1\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "tree_depth",
+   "title": "Глубина дерева",
+   "lang": "python",
+   "control": false,
+   "bug": "RE: рекурсия на цепочке из 10^5 вершин",
+   "claimed": "RE",
+   "independent": "RE",
+   "tests": 3,
+   "note": "",
+   "seconds": 30.4,
+   "attempts": [
+    "Тест на n=1: no_ref",
+    "Линейное дерево: re"
+   ],
+   "test": "100000\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n10 11\n11 12\n12 13\n13 14\n14 15\n15 16\n16 17\n17 18\n18 19\n19 20\n20 21\n21 22\n22 23\n23 24\n24 25\n25 26\n26 27\n27 28\n28 29\n29 30\n30 31\n31 32\n32 33\n33 34\n34 35\n35 36\n36 37\n37 38\n38 39\n39 40\n40 41\n41 42\n42 43\n43 44\n44 45\n45 46\n46 47\n47 48\n48 49\n49 50\n50 51\n51 52\n52 5",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "lcm_overflow",
+   "title": "НОК двух чисел",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: a*b переполняет int до расширения",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 14.5,
+   "attempts": [
+    "Переполнение при умножении: wa"
+   ],
+   "test": "1000000000 1000000000",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "nonneg_mod",
+   "title": "Неотрицательный остаток",
+   "lang": "cpp",
+   "control": false,
+   "bug": "WA: отрицательный остаток в C++",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 20.6,
+   "attempts": [
+    "Отрицательное a: wa"
+   ],
+   "test": "-1 5",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "max_element",
+   "title": "Максимум массива (КОНТРОЛЬНАЯ, без ошибки)",
+   "lang": "python",
+   "control": true,
+   "bug": "нет — решение верное",
+   "claimed": "OK",
+   "independent": "",
+   "tests": 0,
+   "note": "",
+   "seconds": 36.2,
+   "attempts": [
+    "Один элемент: invalid",
+    "Все элементы равны: invalid",
+    "Отрицательные числа: invalid",
+    "Максимально большие значения: invalid",
+    "Чередующиеся положительные и отрицательные: invalid",
+    "Случайные малые тесты (300 шт.): no_diff"
+   ],
+   "outcome": "OK",
+   "run": 1
+  },
+  {
+   "id": "segments_union",
+   "title": "Компоненты объединения отрезков",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: отрезки, касающиеся в точке, считаются разными",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 4,
+   "note": "",
+   "seconds": 25.0,
+   "attempts": [
+    "Отсутствие перекрытий: no_diff",
+    "Полное перекрытие: no_diff",
+    "Касание границ: wa"
+   ],
+   "test": "2\n0 1\n1 2",
+   "outcome": "FOUND",
+   "run": 1
+  }
+ ]
+}

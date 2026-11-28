@@ -1,0 +1,37 @@
+{
+  "mode": "offline_profiles",
+  "entries": {
+    "6-1": {
+      "status": "done",
+      "result": {
+        "found": true,
+        "verified": true,
+        "verdict": "WA",
+        "inputSha256": "6439e8f3399aa849c66cd36c923cea764c05d78cf1e92b7d4b8eb95f412bd590",
+        "inputBytes": 92,
+        "input": "294\n12 29 54 8 2 204 268 8 30 23 1 22 23 2 11 6 50 53 63 63 89 287 8 10 2 57 76 35 5 187 24\n",
+        "inputTruncated": false,
+        "expected": "21\n",
+        "actual": "22\n",
+        "attempts": [
+          {
+            "name": "unbounded-cover seed 57",
+            "kind": "offline_profiles",
+            "status": "wa"
+          }
+        ],
+        "tests": 99,
+        "timeMs": 5499
+      },
+      "error": null,
+      "case": "unbounded-cover seed 57",
+      "observed_peak_rss_bytes": 688128
+    }
+  },
+  "cases_by_task": {
+    "6": 99
+  },
+  "rejected_by_task": {
+    "6": 0
+  }
+}

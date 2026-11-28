@@ -1,0 +1,451 @@
+{
+ "provider": "gigachat",
+ "model": "GigaChat-2-Pro",
+ "rows": [
+  {
+   "id": "tree_depth",
+   "title": "Глубина дерева",
+   "lang": "python",
+   "control": false,
+   "bug": "RE: рекурсия на цепочке из 10^5 вершин",
+   "claimed": "RE",
+   "independent": "RE",
+   "tests": 2,
+   "note": "",
+   "seconds": 23.3,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 * int(input[0]) - 1:\n        return False\n    n = int(input[0])\n    if not (1 <= n <= 10**5):\n        return False\n    edges = set()\n    for i in range(n - 1):\n        u = int(input[2*i + 1])\n        v = int(input[2*i + 2])\n        if not (1 <= u <= n and 1 <= v <= n):\n            return False\n        edge = frozenset([u, v])\n        if edge in edges:\n            return False\n        edges.add(edge)\n    # Check connectivity (can be done via Union-Find or DFS/BFS)\n    parent = list(range(n))\n    def find(x):\n        if parent[x] != x:\n            parent[x] = find(parent[x])\n        return parent[x]\n    def union(x, y):\n        root_x = find(x)\n        root_y = find(y)\n        if root_x != root_y:\n            parent[root_x] = root_y\n    for i in range(n - 1):\n        u = int(input[2*i + 1]) - 1\n        v = int(input[2*i + 2]) - 1\n        union(u, v)\n    root = find(0)\n    for i in range(n):\n        if find(i) != root:\n            return False\n    return True\nif not validate():\n    exit(1)",
+    "reference_code": "from collections import deque\nimport sys\ninput = sys.stdin.read\n\ndef solve(n, edges):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u - 1].append(v - 1)\n        adj[v - 1].append(u - 1)\n\n    # BFS from vertex 0 (vertex 1 in 1-based indexing)\n    visited = [False] * n\n    queue = deque([0])\n    visited[0] = True\n    max_distance = 0\n\n    while queue:\n        current_vertex = queue.popleft()\n        for neighbor in adj[current_vertex]:\n            if not visited[neighbor]:\n                visited[neighbor] = True\n                queue.append(neighbor)\n                max_distance += 1\n\n    print(max_distance)\n\n# Read input\ndata = input().strip().split()\nn = int(data[0])\nedges = [(int(data[i]), int(data[i+1])) for i in range(1, 2*n-1, 2)]\nsolve(n, edges)",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Глубокая рекурсия",
+      "kind": "generator",
+      "content": "print('1000\\n')\nfor i in range(1, 1000):\n    print(i, i+1)"
+     },
+     {
+      "name": "Циклические ребра",
+      "kind": "input",
+      "content": "3\n1 2\n2 3\n3 1"
+     },
+     {
+      "name": "Дерево из одной вершины",
+      "kind": "input",
+      "content": "1"
+     },
+     {
+      "name": "Линейное дерево",
+      "kind": "generator",
+      "content": "print('100000\\n')\nfor i in range(1, 100000):\n    print(i, i+1)"
+     }
+    ],
+    "llm_seconds": 23.0,
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4",
+     "Контртест найден по гипотезе: Глубокая рекурсия"
+    ]
+   },
+   "attempts": [
+    "Глубокая рекурсия: re"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1000\n\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n10 11\n11 12\n12 13\n13 14\n14 15\n15 16\n16 17\n17 18\n18 19\n19 20\n20 21\n21 22\n22 23\n23 24\n24 25\n25 26\n26 27\n27 28\n28 29\n29 30\n30 31\n31 32\n32 33\n33 34\n34 35\n35 36\n36 37\n37 38\n38 39\n39 40\n40 41\n41 42\n42 43\n43 44\n44 45\n45 46\n46 47\n47 48\n48 49\n49 50\n50 51\n51 52\n52 53",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "tree_depth",
+   "title": "Глубина дерева",
+   "lang": "python",
+   "control": false,
+   "bug": "RE: рекурсия на цепочке из 10^5 вершин",
+   "claimed": "RE",
+   "independent": "RE",
+   "tests": 2,
+   "note": "",
+   "seconds": 35.8,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 * int(input[0]) - 1:\n        return False\n    n = int(input[0])\n    if not (1 <= n <= 10**5):\n        return False\n    edges = set()\n    for i in range(n - 1):\n        u = int(input[2*i + 1])\n        v = int(input[2*i + 2])\n        if not (1 <= u <= n) or not (1 <= v <= n):\n            return False\n        if u == v:\n            return False\n        edge = frozenset([u, v])\n        if edge in edges:\n            return False\n        edges.add(edge)\n    # Check connectivity (using DFS)\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u-1].append(v-1)\n        adj[v-1].append(u-1)\n    visited = [False] * n\n    stack = [0]\n    while stack:\n        node = stack.pop()\n        if visited[node]:\n            continue\n        visited[node] = True\n        for neighbor in adj[node]:\n            if not visited[neighbor]:\n                stack.append(neighbor)\n    if not all(visited):\n        return False\n    return True\nif not validate():\n    sys.exit(1)",
+    "reference_code": "from collections import deque\nimport sys\ninput = sys.stdin.read\n\ndef solve(n, edges):\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u-1].append(v-1)\n        adj[v-1].append(u-1)\n\n    # BFS to find maximum distance from vertex 0\n    max_distance = 0\n    queue = deque([(0, 0)])  # (current_node, current_distance)\n    visited = [False] * n\n    visited[0] = True\n\n    while queue:\n        node, dist = queue.popleft()\n        max_distance = max(max_distance, dist)\n        for neighbor in adj[node]:\n            if not visited[neighbor]:\n                visited[neighbor] = True\n                queue.append((neighbor, dist + 1))\n\n    print(max_distance)\n\n# Read input\ndata = input().strip().split()\nn = int(data[0])\nedges = [(int(data[i]), int(data[i+1])) for i in range(1, 2*n-1, 2)]\nsolve(n, edges)",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Глубокая рекурсия",
+      "kind": "generator",
+      "content": "print('1000')\nfor i in range(1, 1000):\n    print(i, i+1)"
+     },
+     {
+      "name": "Циклические структуры",
+      "kind": "generator",
+      "content": "print('3')\nprint('1 2')\nprint('2 3')\nprint('3 1')"
+     },
+     {
+      "name": "Дерево из одной вершины",
+      "kind": "input",
+      "content": "1"
+     },
+     {
+      "name": "Линейное дерево",
+      "kind": "generator",
+      "content": "print('100000')\nfor i in range(1, 100000):\n    print(i, i+1)"
+     }
+    ],
+    "llm_seconds": 35.5,
+    "logs": [
+     "LLM вернула код с синтаксической ошибкой — запрашиваем заново",
+     "Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4",
+     "Контртест найден по гипотезе: Глубокая рекурсия"
+    ]
+   },
+   "attempts": [
+    "Глубокая рекурсия: re"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1000\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n10 11\n11 12\n12 13\n13 14\n14 15\n15 16\n16 17\n17 18\n18 19\n19 20\n20 21\n21 22\n22 23\n23 24\n24 25\n25 26\n26 27\n27 28\n28 29\n29 30\n30 31\n31 32\n32 33\n33 34\n34 35\n35 36\n36 37\n37 38\n38 39\n39 40\n40 41\n41 42\n42 43\n43 44\n44 45\n45 46\n46 47\n47 48\n48 49\n49 50\n50 51\n51 52\n52 53\n",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "tree_depth",
+   "title": "Глубина дерева",
+   "lang": "python",
+   "control": false,
+   "bug": "RE: рекурсия на цепочке из 10^5 вершин",
+   "claimed": "RE",
+   "independent": "RE",
+   "tests": 2,
+   "note": "",
+   "seconds": 22.7,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 2 * int(input[0]) - 1:\n        return False\n    n = int(input[0])\n    if not (1 <= n <= 10**5):\n        return False\n    edges = set()\n    for i in range(n - 1):\n        u = int(input[2*i + 1])\n        v = int(input[2*i + 2])\n        if not (1 <= u <= n) or not (1 <= v <= n):\n            return False\n        edge = frozenset([u, v])\n        if edge in edges:\n            return False\n        edges.add(edge)\n    # Check connectivity (can be done via Union-Find or DFS/BFS)\n    parent = list(range(n))\n    def find(x):\n        if parent[x] != x:\n            parent[x] = find(parent[x])\n        return parent[x]\n    def union(x, y):\n        root_x = find(x)\n        root_y = find(y)\n        if root_x != root_y:\n            parent[root_x] = root_y\n    for i in range(n - 1):\n        u = int(input[2*i + 1]) - 1\n        v = int(input[2*i + 2]) - 1\n        union(u, v)\n    root = find(0)\n    for i in range(n):\n        if find(i) != root:\n            return False\n    return True\nif not validate():\n    exit(1)",
+    "reference_code": "from collections import deque\nimport sys\ninput = sys.stdin.read\n\ndef solve(n, edges):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u - 1].append(v - 1)\n        adj[v - 1].append(u - 1)\n\n    # BFS from vertex 0 (vertex 1 in 1-based indexing)\n    max_distance = 0\n    queue = deque([(0, 0)])  # (current node, distance)\n    visited = [False] * n\n    visited[0] = True\n\n    while queue:\n        current_node, dist = queue.popleft()\n        max_distance = max(max_distance, dist)\n        for neighbor in adj[current_node]:\n            if not visited[neighbor]:\n                visited[neighbor] = True\n                queue.append((neighbor, dist + 1))\n\n    print(max_distance)\n\n# Read input\ndata = input().strip().split()\nn = int(data[0])\nedges = [(int(data[i]), int(data[i+1])) for i in range(1, 2*n-1, 2)]\nsolve(n, edges)",
+    "rejected_samples": [],
+    "hypotheses": [
+     {
+      "name": "Глубокая рекурсия",
+      "kind": "generator",
+      "content": "print('1000\\n')\nfor i in range(1, 1000):\n    print(i, i+1)"
+     },
+     {
+      "name": "Циклические структуры",
+      "kind": "generator",
+      "content": "print('3\\n1 2\\n2 3\\n3 1')"
+     },
+     {
+      "name": "Дерево из одной вершины",
+      "kind": "input",
+      "content": "1"
+     },
+     {
+      "name": "Линейное дерево",
+      "kind": "generator",
+      "content": "print('100000\\n')\nfor i in range(1, 100000):\n    print(i, i+1)"
+     }
+    ],
+    "llm_seconds": 22.5,
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, graph is a tree with vertices numbered from 1 to n",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 4",
+     "Контртест найден по гипотезе: Глубокая рекурсия"
+    ]
+   },
+   "attempts": [
+    "Глубокая рекурсия: re"
+   ],
+   "invalid": 0,
+   "unvalidated": false,
+   "test": "1000\n\n1 2\n2 3\n3 4\n4 5\n5 6\n6 7\n7 8\n8 9\n9 10\n10 11\n11 12\n12 13\n13 14\n14 15\n15 16\n16 17\n17 18\n18 19\n19 20\n20 21\n21 22\n22 23\n23 24\n24 25\n25 26\n26 27\n27 28\n28 29\n29 30\n30 31\n31 32\n32 33\n33 34\n34 35\n35 36\n36 37\n37 38\n38 39\n39 40\n40 41\n41 42\n42 43\n43 44\n44 45\n45 46\n46 47\n47 48\n48 49\n49 50\n50 51\n51 52\n52 53",
+   "outcome": "FOUND",
+   "run": 3
+  },
+  {
+   "id": "segments_union",
+   "title": "Компоненты объединения отрезков",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: отрезки, касающиеся в точке, считаются разными",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 45.3,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    n_str = input[0]\n    try:\n        n = int(n_str)\n        # Corrected condition: allow empty list of segments when n==0\n        if len(input) != 1 + 2 * n:\n            return False\n        if not (1 <= n <= 10**5):\n            return False\n        idx = 1\n        for _ in range(n):\n            l = int(input[idx])\n            r = int(input[idx+1])\n            if not (0 <= l <= r <= 10**9):\n                return False\n            idx += 2\n        return True\n    except ValueError:\n        return False\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\ninput = sys.stdin.read().split()\nn = int(input[0])\nsegments = []\nidx = 1\nfor _ in range(n):\n    l = int(input[idx])\n    r = int(input[idx+1])\n    segments.append((l, r))\n    idx += 2\n\n# Sort by left endpoint\nsegments.sort(key=lambda x: x[0])\n\n# Union-Find implementation\nparent = list(range(n))\ndef find(u):\n    while parent[u] != u:\n        parent[u] = parent[parent[u]]\n        u = parent[u]\n    return u\n\n# Connect overlapping segments\nfor i in range(n-1):\n    # If current segment overlaps next one\n    if segments[i][1] >= segments[i+1][0]:\n        root_i = find(i)\n        root_ip1 = find(i+1)\n        if root_i != root_ip1:\n            parent[root_ip1] = root_i\n\n# Count unique components\ncomponents = set(find(i) for i in range(n))\nprint(len(components))",
+    "rejected_samples": [
+     "0\n",
+     "1\n0 10\n",
+     "1\n0 1000000000\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие сегментов",
+      "kind": "input",
+      "content": "0\n"
+     },
+     {
+      "name": "Один сегмент",
+      "kind": "input",
+      "content": "1\n0 10\n"
+     },
+     {
+      "name": "Максимальная длина сегмента",
+      "kind": "input",
+      "content": "1\n0 1000000000\n"
+     },
+     {
+      "name": "Касающиеся сегменты",
+      "kind": "input",
+      "content": "2\n0 1\n1 2\n"
+     },
+     {
+      "name": "Пересекающиеся сегменты",
+      "kind": "input",
+      "content": "2\n0 2\n1 3\n"
+     },
+     {
+      "name": "Не пересекающиеся сегменты",
+      "kind": "input",
+      "content": "2\n0 1\n2 3\n"
+     },
+     {
+      "name": "Сегменты с одинаковыми границами",
+      "kind": "input",
+      "content": "2\n0 0\n0 0\n"
+     },
+     {
+      "name": "Большое количество сегментов",
+      "kind": "generator",
+      "content": "print('100000')\nfor i in range(100000):\n    print(i, i+1)"
+     }
+    ],
+    "llm_seconds": 43.8,
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Валидатор исправлен: он отбраковывал допустимые тесты",
+     "Расхождение найдено на случайном тесте #13"
+    ]
+   },
+   "attempts": [
+    "Отсутствие сегментов: invalid",
+    "Один сегмент: invalid",
+    "Максимальная длина сегмента: invalid",
+    "Касающиеся сегменты: invalid",
+    "Пересекающиеся сегменты: invalid",
+    "Не пересекающиеся сегменты: invalid",
+    "Сегменты с одинаковыми границами: invalid",
+    "Большое количество сегментов: invalid",
+    "Макс. тест: Отрезки образуют цепочку (глубокая рекурсия невозможна): invalid",
+    "Макс. тест: Все отрезки совпадают (максимум дубликатов): invalid",
+    "Макс. тест: Отрезки почти не пересекаются, много мелких сегментов: invalid",
+    "Макс. тест: Отрезки покрывают всю ось от 0 до 1e9 без пробелов: invalid",
+    "Случайные малые тесты (13 шт.): wa"
+   ],
+   "invalid": 24,
+   "unvalidated": false,
+   "test": "5\n10 10\n1000000000 1000000000\n4 4\n1000000000 1000000000\n4 5\n",
+   "outcome": "FOUND",
+   "run": 1
+  },
+  {
+   "id": "segments_union",
+   "title": "Компоненты объединения отрезков",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: отрезки, касающиеся в точке, считаются разными",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 5,
+   "note": "",
+   "seconds": 49.7,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef validate():\n    input = sys.stdin.read().split()\n    if len(input) != 1 + 2 * int(input[0]):\n        return False\n    try:\n        n = int(input[0])\n        if not (1 <= n <= 10**5):\n            return False\n        idx = 1\n        for _ in range(n):\n            l = int(input[idx])\n            r = int(input[idx+1])\n            if not (0 <= l <= r <= 10**9):\n                return False\n            idx += 2\n        return True\n    except ValueError:\n        return False\nif not validate():\n    exit(1)",
+    "reference_code": "import sys\nfrom typing import List, Tuple\n\ndef count_connected_components(segments: List[Tuple[int, int]]) -> int:\n    segments.sort(key=lambda x: x[0])\n    merged_count = 0\n    current_end = None\n\n    for left, right in segments:\n        # If there's no overlap, increment component count\n        if current_end is None or left > current_end:\n            merged_count += 1\n            current_end = right\n        else:\n            # Merge overlapping intervals\n            current_end = max(current_end, right)\n\n    return merged_count\n\ndef main():\n    input_lines = sys.stdin.read().strip().split('\\n')\n    n = int(input_lines[0])\n    segments = []\n\n    for i in range(1, n + 1):\n        l, r = map(int, input_lines[i].split())\n        segments.append((l, r))\n\n    result = count_connected_components(segments)\n    print(result)\n\nif __name__ == \"__main__\":\n    main()",
+    "rejected_samples": [
+     "5\n0 1\n2 3\n4 5\n6 7\n8 9\n",
+     "5\n1 10\n2 9\n3 8\n4 7\n5 6\n",
+     "4\n1 5\n5 10\n10 15\n15 20\n"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие перекрытий",
+      "kind": "generator",
+      "content": "print('5')\nprint('0 1')\nprint('2 3')\nprint('4 5')\nprint('6 7')\nprint('8 9')"
+     },
+     {
+      "name": "Полное перекрытие",
+      "kind": "generator",
+      "content": "print('5')\nprint('1 10')\nprint('2 9')\nprint('3 8')\nprint('4 7')\nprint('5 6')"
+     },
+     {
+      "name": "Касание границ",
+      "kind": "generator",
+      "content": "print('4')\nprint('1 5')\nprint('5 10')\nprint('10 15')\nprint('15 20')"
+     },
+     {
+      "name": "Один сегмент",
+      "kind": "generator",
+      "content": "print('1')\nprint('0 0')"
+     },
+     {
+      "name": "Максимальная длина сегмента",
+      "kind": "generator",
+      "content": "print('1')\nprint('0 1000000000')"
+     },
+     {
+      "name": "Последовательные перекрытия",
+      "kind": "generator",
+      "content": "print('5')\nprint('1 3')\nprint('2 4')\nprint('3 5')\nprint('4 6')\nprint('5 7')"
+     },
+     {
+      "name": "Большое количество неперекрывающихся сегментов",
+      "kind": "generator",
+      "content": "print('100000')\nfor i in range(100000):\n    print(i*2, i*2+1)"
+     }
+    ],
+    "llm_seconds": 47.3,
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 7",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Валидатор исправлен: он отбраковывал допустимые тесты",
+     "Расхождение найдено на случайном тесте #16"
+    ]
+   },
+   "attempts": [
+    "Отсутствие перекрытий: invalid",
+    "Полное перекрытие: invalid",
+    "Касание границ: invalid",
+    "Один сегмент: invalid",
+    "Максимальная длина сегмента: invalid",
+    "Последовательные перекрытия: invalid",
+    "Большое количество неперекрывающихся сегментов: invalid",
+    "Макс. тест: Отрезки образуют цепочку: invalid",
+    "Макс. тест: Все отрезки одинаковы: invalid",
+    "Макс. тест: Отрезки перекрываются минимально: invalid",
+    "Макс. тест: Отрезки покрывают всю ось без пробелов: invalid",
+    "Случайные малые тесты (16 шт.): wa"
+   ],
+   "invalid": 23,
+   "unvalidated": false,
+   "test": "47390\n503823899 503823906\n305944949 305944955\n243357877 243357884\n6285241 6285247\n917122217 917122227\n763432001 763432005\n255398793 255398803\n238832484 238832484\n318468992 318468996\n875004196 875004201\n715879854 715879856\n798234969 798234978\n332976201 332976201\n847442139 847442142\n647242476 64724248",
+   "outcome": "FOUND",
+   "run": 2
+  },
+  {
+   "id": "segments_union",
+   "title": "Компоненты объединения отрезков",
+   "lang": "python",
+   "control": false,
+   "bug": "WA: отрезки, касающиеся в точке, считаются разными",
+   "claimed": "WA",
+   "independent": "WA",
+   "tests": 2,
+   "note": "",
+   "seconds": 53.5,
+   "debug": {
+    "constraints": "1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+    "time_limit_s": 1.0,
+    "validator_code": "import sys\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    # Corrected: expect 1 token for n plus 2 tokens per segment\n    if len(data) != 1 + 2 * int(data[0]):\n        print('Wrong number of elements')\n        return 1\n    try:\n        n = int(data[0])\n        if not (1 <= n <= 10**5):\n            print(f'n out of range: {n}')\n            return 1\n        idx = 1\n        for _ in range(n):\n            l = int(data[idx])\n            r = int(data[idx+1])\n            if not (0 <= l <= r <= 10**9):\n                print(f'Invalid segment [{l}, {r}]')\n                return 1\n            idx += 2\n    except ValueError:\n        print('Conversion error')\n        return 1\n    return 0\nif __name__ == '__main__':\n    exit(main())",
+    "reference_code": "import sys\nfrom typing import List, Tuple\n\ndef count_connected_components(segments: List[Tuple[int, int]]) -> int:\n    # Sort segments by left endpoint\n    segments.sort(key=lambda x: x[0])\n\n    # Initialize variables\n    merged_count = 0\n    current_end = None\n\n    # Process each segment\n    for l, r in segments:\n        # If there's no overlap, increment component count\n        if current_end is None or current_end < l:\n            merged_count += 1\n            current_end = r\n        # Update end point if current segment extends further\n        elif r > current_end:\n            current_end = r\n\n    return merged_count\n\ndef main() -> None:\n    input = sys.stdin.read\n    data = input().strip().split()\n\n    n = int(data[0])\n    segments = []\n    index = 1\n\n    # Parse segments\n    for _ in range(n):\n        l = int(data[index])\n        r = int(data[index + 1])\n        segments.append((l, r))\n        index += 2\n\n    result = count_connected_components(segments)\n    print(result)\n\nif __name__ == \"__main__\":\n    main()",
+    "rejected_samples": [
+     "3\n0 1\n2 3\n4 5",
+     "3\n1 5\n2 4\n3 5",
+     "3\n1 2\n2 3\n3 4"
+    ],
+    "hypotheses": [
+     {
+      "name": "Отсутствие перекрытий",
+      "kind": "input",
+      "content": "3\n0 1\n2 3\n4 5"
+     },
+     {
+      "name": "Полное перекрытие",
+      "kind": "input",
+      "content": "3\n1 5\n2 4\n3 5"
+     },
+     {
+      "name": "Касание границ",
+      "kind": "input",
+      "content": "3\n1 2\n2 3\n3 4"
+     },
+     {
+      "name": "Один сегмент",
+      "kind": "input",
+      "content": "1\n0 10"
+     },
+     {
+      "name": "Максимальная длина сегмента",
+      "kind": "input",
+      "content": "1\n0 1000000000"
+     },
+     {
+      "name": "Много одинаковых сегментов",
+      "kind": "input",
+      "content": "5\n1 2\n1 2\n1 2\n1 2\n1 2"
+     },
+     {
+      "name": "Сегменты с нулевой длиной",
+      "kind": "input",
+      "content": "3\n1 1\n2 2\n3 3"
+     },
+     {
+      "name": "Большое число сегментов",
+      "kind": "generator",
+      "content": "print('100000')\nfor i in range(100000):\n    print(i, i+1)"
+     }
+    ],
+    "llm_seconds": 52.1,
+    "logs": [
+     "Ограничения: 1 ≤ n ≤ 10^5, 0 ≤ l ≤ r ≤ 10^9",
+     "Лимит времени: 1.0 с (LLM вернула: 1.0), TLE фиксируем после 3.0 с",
+     "Гипотез об ошибке: 8",
+     "Валидатор подтверждён: отбракованные тесты действительно нарушают условие",
+     "Валидатор исправлен: он отбраковывал допустимые тесты",
+     "Расхождение найдено на случайном тесте #13"
+    ]
+   },
+   "attempts": [
+    "Отсутствие перекрытий: invalid",
+    "Полное перекрытие: invalid",
+    "Касание границ: invalid",
+    "Один сегмент: invalid",
+    "Максимальная длина сегмента: invalid",
+    "Много одинаковых сегментов: invalid",
+    "Сегменты с нулевой длиной: invalid",
+    "Большое число сегментов: invalid",
+    "Макс. тест: Отрезки образуют цепочку: invalid",
+    "Макс. тест: Все отрезки одинаковые: invalid",
+    "Макс. тест: Отрезки вложены друг в друга: invalid",
+    "Макс. тест: Отрезки почти не пересекаются, чередуются: invalid",
+    "Случайные малые тесты (13 шт.): wa"
+   ],
+   "invalid": 24,
+   "unvalidated": false,
+   "test": "8\n1 3\n3 8\n8 8\n9 10\n10 11\n10 14\n12 17\n16 18\n",
+   "outcome": "FOUND",
+   "run": 3
+  }
+ ]
+}

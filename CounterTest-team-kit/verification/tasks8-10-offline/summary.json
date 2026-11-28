@@ -1,0 +1,11 @@
+{
+  "mode": "offline_profiles",
+  "confirmed_candidates": 15,
+  "total_pairs": 15,
+  "cases_by_task": {
+    "8": 57,
+    "9": 14,
+    "10": 237
+  },
+  "model_calls": 0
+}

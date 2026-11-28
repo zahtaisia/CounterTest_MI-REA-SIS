@@ -1,0 +1,11 @@
+{
+  "server_confirmed_count": 43,
+  "server_not_hacked": [
+    "2-5",
+    "9-3"
+  ],
+  "task10_local_confirmed": 5,
+  "task10_server_checked": false,
+  "current_combined_archive_files": 48,
+  "new_submissions_sent": false
+}

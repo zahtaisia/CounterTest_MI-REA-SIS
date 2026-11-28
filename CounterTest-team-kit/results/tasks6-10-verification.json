@@ -1,0 +1,1177 @@
+{
+  "confirmed": {
+    "6-1": {
+      "verdict": "WA",
+      "input_sha256": "6439e8f3399aa849c66cd36c923cea764c05d78cf1e92b7d4b8eb95f412bd590",
+      "input_bytes": 92,
+      "origin": "6-1",
+      "run": "tasks6-offline",
+      "method": "offline_profiles",
+      "case": "unbounded-cover seed 57",
+      "expected": "21\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.020106,
+          "wall_ms": 28,
+          "observed_peak_rss_bytes": 13107200,
+          "stderr": "",
+          "stdout_preview": "22\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.019012,
+          "wall_ms": 28,
+          "observed_peak_rss_bytes": 13287424,
+          "stderr": "",
+          "stdout_preview": "22\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "budget coverage binary search + exact small cover DP"
+    },
+    "6-2": {
+      "verdict": "WA",
+      "input_sha256": "07bea29fbac7bd369bfeba578cce8542b9a410264f84e6b317796b32bd905e41",
+      "input_bytes": 72,
+      "origin": "6-2",
+      "run": "tasks6-10-qwen",
+      "method": "qwen",
+      "case": [
+        {
+          "name": "Неверный критерий сортировки карточек",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Деление по нулю при `a[0][1] == 0`",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Ошибка в индексации: `a[0][1]` вместо `a[0][0]`",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректная инициализация DP: `start = (m // a[0][1]) * a[0][0]`",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Ограничение `if t >= a[0][1]: continue` игнорирует полезные карточки",
+          "kind": "hypothesis",
+          "status": "wa",
+          "detail": ""
+        }
+      ],
+      "expected": "1000000000\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.018583,
+          "wall_ms": 28,
+          "observed_peak_rss_bytes": 13107200,
+          "stderr": "",
+          "stdout_preview": "33333343\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.020888,
+          "wall_ms": 28,
+          "observed_peak_rss_bytes": 12926976,
+          "stderr": "",
+          "stdout_preview": "33333343\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "budget coverage binary search + exact small cover DP"
+    },
+    "6-3": {
+      "verdict": "WA",
+      "input_sha256": "7cbcb207d2557995e19d8842c5df9e69a1265573ce3180415d6ab8e5889c7c73",
+      "input_bytes": 279,
+      "origin": "6-3",
+      "run": "tasks6-10-qwen",
+      "method": "qwen",
+      "case": [
+        {
+          "name": "Жадный выбор по удельной стоимости приводит к ошибке",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректная обработка остатка при M > 0 после всех карточек",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие учета оптимальной структуры стоимости (b[i] = max(a[i], 2*b[i-1]))",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Переполнение при вычислении p[i]/w[i] как float",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Цикл while может зациклиться при M > 0 и card == 0 всегда",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная инициализация min_p при поиске карточки для остатка",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Использование float вместо целочисленных сравнений для сортировки",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие проверки, что M <= суммы всех доступных карточек",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: макс_M_и_мин_все_карточки",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: макс_M_и_макс_все_карточки",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: макс_M_и_экспоненциальный_рост_в_а",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: макс_M_и_убывающий_а_по_стоимости",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Случайные малые тесты (25 шт.)",
+          "kind": "stress",
+          "status": "wa",
+          "detail": ""
+        }
+      ],
+      "expected": "16\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.021102,
+          "wall_ms": 28,
+          "observed_peak_rss_bytes": 12877824,
+          "stderr": "",
+          "stdout_preview": "20\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.02054,
+          "wall_ms": 28,
+          "observed_peak_rss_bytes": 12926976,
+          "stderr": "",
+          "stdout_preview": "20\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "budget coverage binary search + exact small cover DP"
+    },
+    "6-4": {
+      "verdict": "WA",
+      "input_sha256": "0d8914b5e3fc0524c660a51b9365dc1ea18116c3e71080090222dde930b4ba48",
+      "input_bytes": 351,
+      "origin": "6-4",
+      "run": "tasks6-10-qwen",
+      "method": "qwen",
+      "case": [
+        {
+          "name": "Неправильная сортировка по удельной стоимости",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Деление с плавающей точкой вызывает ошибки точности",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Рекурсия приводит к RecursionError для больших M",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректная формула для количества карточек",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие учёта того, что можно брать больше одной карточки одного типа",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная база рекурсии и обработка остатка",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Использование `2**i` как стоимости вместо `costsec`",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие проверки на переполнение и некорректный sentinel",
+          "kind": "hypothesis",
+          "status": "wa",
+          "detail": ""
+        }
+      ],
+      "expected": "1\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.019127,
+          "wall_ms": 27,
+          "observed_peak_rss_bytes": 13123584,
+          "stderr": "",
+          "stdout_preview": "2\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.019329,
+          "wall_ms": 26,
+          "observed_peak_rss_bytes": 12828672,
+          "stderr": "",
+          "stdout_preview": "2\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "budget coverage binary search + exact small cover DP"
+    },
+    "6-5": {
+      "verdict": "WA",
+      "input_sha256": "8bd6e52992acfe7e4a11814969bca8f31ac28409542304ff19b52dc42e8450ac",
+      "input_bytes": 133,
+      "origin": "6-5",
+      "run": "tasks6-10-qwen",
+      "method": "qwen",
+      "case": [
+        {
+          "name": "Неверный критерий выбора карточки (минимизация удельной стоимости)",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректное обновление остатка и заполненного объёма",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие учёта того, что можно брать несколько карточек одного типа",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная обработка остатка и переноса стоимости",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие учёта того, что стоимость карточки — это её цена, а не 2^i",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неверная инициализация и обработка edge-case M=1",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная обработка целочисленного деления и округления",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неправильный подход: жадность по удельной стоимости вместо DP или оптимального перебора",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: максимальное M и все a_i = 1",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: M = 10^9 и a_i растут экспоненциально",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: M = 10^9 и a_i убывают экспоненциально",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: M = 10^9 и a_0 = 10^9, остальные = 1",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Случайные малые тесты (15 шт.)",
+          "kind": "stress",
+          "status": "wa",
+          "detail": ""
+        }
+      ],
+      "expected": "4\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.019407,
+          "wall_ms": 27,
+          "observed_peak_rss_bytes": 13090816,
+          "stderr": "",
+          "stdout_preview": "214\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.02165,
+          "wall_ms": 48,
+          "observed_peak_rss_bytes": 11583488,
+          "stderr": "",
+          "stdout_preview": "214\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "budget coverage binary search + exact small cover DP"
+    },
+    "7-1": {
+      "verdict": "WA",
+      "input_sha256": "45ad08c83d283a8acf1795d980575d9e1f7602f4c3bccf94781c231249cd3883",
+      "input_bytes": 10,
+      "origin": "7-1",
+      "run": "tasks6-10-qwen",
+      "method": "qwen",
+      "case": [
+        {
+          "name": "Неправильная сортировка по убыванию",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие обработки ничьих при ненулевых очках",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректное обновление очков при победе/поражении",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие проверки на неотрицательность очков после вычитания",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная инициализация таблицы и диагонали",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Нарушение порядка команд при сортировке внутри цикла",
+          "kind": "hypothesis",
+          "status": "wa",
+          "detail": ""
+        }
+      ],
+      "expected": "0 1 2 2\n1 0 1 1\n0 1 0 2\n0 1 0 0\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.009364,
+          "wall_ms": 47,
+          "observed_peak_rss_bytes": 425984,
+          "stderr": "",
+          "stdout_preview": "0 1 2 2 \n1 0 1 2 \n0 1 0 1 \n0 0 1 0 \n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008183,
+          "wall_ms": 11,
+          "observed_peak_rss_bytes": 622592,
+          "stderr": "",
+          "stdout_preview": "0 1 2 2 \n1 0 1 2 \n0 1 0 1 \n0 0 1 0 \n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "tournament feasibility and table constraints"
+    },
+    "7-2": {
+      "verdict": "WA",
+      "input_sha256": "a83464922e2c7a2ef36e7deb77ae44f5e2f9386a458c6a19fa807495522e6044",
+      "input_bytes": 10,
+      "origin": "7-2",
+      "run": "tasks7-offline",
+      "method": "offline_profiles",
+      "case": "exhaustive feasible scores n=4",
+      "expected": "0 1 1 2\n1 0 2 1\n1 0 0 1\n0 1 1 0\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011105,
+          "wall_ms": 310,
+          "observed_peak_rss_bytes": 9781248,
+          "stderr": "",
+          "stdout_preview": "0 1 2 2 \n1 0 1 1 \n0 1 0 1 \n0 1 1 0 \n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.010783,
+          "wall_ms": 14,
+          "observed_peak_rss_bytes": 573440,
+          "stderr": "",
+          "stdout_preview": "0 1 2 2 \n1 0 1 1 \n0 1 0 1 \n0 1 1 0 \n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "tournament feasibility and table constraints"
+    },
+    "7-3": {
+      "verdict": "WA",
+      "input_sha256": "a401b5a848a1230bfb4ff3bd367f669688c4149ae750c3efaae840402171b356",
+      "input_bytes": 12,
+      "origin": "7-3",
+      "run": "tasks6-10-qwen",
+      "method": "qwen",
+      "case": [
+        {
+          "name": "Ошибка индексации при обработке команд",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректный подсчёт доступных ничьих и побед",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная логика распределения результатов",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Утечка памяти стека из-за глубокой рекурсии",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная инициализация и обновление `a[id]`",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Нарушение условия невозможности игры с самим собой",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректная сортировка команд по очкам",
+          "kind": "hypothesis",
+          "status": "wa",
+          "detail": ""
+        }
+      ],
+      "expected": "0 1 1 1 2\n1 0 1 1 2\n1 1 0 1 2\n1 1 1 0 2\n0 0 0 0 0\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.009767,
+          "wall_ms": 194,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "0 0 1 2 2 \n2 0 0 0 2 \n1 2 0 0 2 \n0 2 2 0 2 \n0 0 0 0 0 \n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.010128,
+          "wall_ms": 13,
+          "observed_peak_rss_bytes": 638976,
+          "stderr": "",
+          "stdout_preview": "0 0 1 2 2 \n2 0 0 0 2 \n1 2 0 0 2 \n0 2 2 0 2 \n0 0 0 0 0 \n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "tournament feasibility and table constraints"
+    },
+    "7-4": {
+      "verdict": "WA",
+      "input_sha256": "0f85da362dde0bb27589a1ee7d201bf7d6c5d90b34a9d3a7580769d6570a07a0",
+      "input_bytes": 14,
+      "origin": "7-4",
+      "run": "tasks6-10-qwen",
+      "method": "qwen",
+      "case": [
+        {
+          "name": "Неверный порядок обработки команд",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Некорректная логика ничьих",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие проверки на неотрицательность scores[col]",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная индексация при обходе",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Отсутствие обработки случая, когда scores[row] == 0",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Некорректная обработка остатка очков при победе",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Нарушение суммы очков",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Неправильная инициализация таблицы",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: максимальное K с равными очками",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: линейная цепочка побед (отсортировано по убыванию)",
+          "kind": "hypothesis",
+          "status": "no_diff",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: максимальные значения с нарушением монотонности (допустимо по условию)",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Макс. тест: максимальное K с почти равными очками (тест на edge case алгоритма)",
+          "kind": "hypothesis",
+          "status": "invalid",
+          "detail": ""
+        },
+        {
+          "name": "Случайные малые тесты (119 шт.)",
+          "kind": "stress",
+          "status": "wa",
+          "detail": ""
+        }
+      ],
+      "expected": "0 1 2 2 2 2\n1 0 1 1 1 1\n0 1 0 1 1 2\n0 1 1 0 2 1\n0 1 1 0 0 1\n0 1 0 1 1 0\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.012047,
+          "wall_ms": 611,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "0 0 1 1 2 2 \n2 0 1 1 2 2 \n1 1 0 1 1 1 \n1 1 1 0 1 1 \n0 0 1 1 0 1 \n0 0 1 1 1 0 \n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.012578,
+          "wall_ms": 16,
+          "observed_peak_rss_bytes": 638976,
+          "stderr": "",
+          "stdout_preview": "0 0 1 1 2 2 \n2 0 1 1 2 2 \n1 1 0 1 1 1 \n1 1 1 0 1 1 \n0 0 1 1 0 1 \n0 0 1 1 1 0 \n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "tournament feasibility and table constraints"
+    },
+    "7-5": {
+      "verdict": "WA",
+      "input_sha256": "30c2a69e23716b93972ea040909d5c5199dc9e4f9456352e7ee2ad096fd6d005",
+      "input_bytes": 20,
+      "origin": "7-5",
+      "run": "tasks7-offline",
+      "method": "offline_profiles",
+      "case": "constructed tournament seed 88",
+      "expected": "0 1 1 2 1 2 1 2\n1 0 2 1 2 1 2 1\n1 0 0 1 1 1 1 1\n0 1 1 0 1 1 1 1\n1 0 1 1 0 1 1 1\n0 1 1 1 1 0 1 1\n1 0 1 1 1 1 0 1\n0 1 1 1 1 1 1 0\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011251,
+          "wall_ms": 541,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "0 0 0 2 2 2 2 2 \n2 0 2 1 1 1 1 1 \n2 0 0 1 1 1 1 1 \n0 1 1 0 1 1 1 1 \n0 1 1 1 0 1 1 1 \n0 1 1 1 1 0 1 1 \n0 1 1 1 1 1 0 1 \n0 1 1 1 1 1 1 0 \n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011467,
+          "wall_ms": 14,
+          "observed_peak_rss_bytes": 475136,
+          "stderr": "",
+          "stdout_preview": "0 0 0 2 2 2 2 2 \n2 0 2 1 1 1 1 1 \n2 0 0 1 1 1 1 1 \n0 1 1 0 1 1 1 1 \n0 1 1 1 0 1 1 1 \n0 1 1 1 1 0 1 1 \n0 1 1 1 1 1 0 1 \n0 1 1 1 1 1 1 0 \n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "tournament feasibility and table constraints"
+    },
+    "8-1": {
+      "verdict": "WA",
+      "input_sha256": "8b670f78d650300707b4ca28b573293983b270ba538c999876f4b62bb4c88051",
+      "input_bytes": 167,
+      "origin": "8-1",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "connected multigraph seed 4",
+      "expected": "33\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.009143,
+          "wall_ms": 139,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "32\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011288,
+          "wall_ms": 13,
+          "observed_peak_rss_bytes": 638976,
+          "stderr": "",
+          "stdout_preview": "32\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "BFS shortest-path DAG with visited vertices"
+    },
+    "8-2": {
+      "verdict": "RE",
+      "input_sha256": "2f76ce50b6fc698e0c691e5f407a0589bef74f5b02ec7846981250994a04caa7",
+      "input_bytes": 1177803,
+      "origin": "8-2",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "maximum depth path",
+      "expected": "0\n",
+      "trials": [
+        {
+          "verdict": "RE",
+          "cpu_seconds": 0.042536,
+          "wall_ms": 105,
+          "observed_peak_rss_bytes": 299171840,
+          "stderr": "memory limit exceeded",
+          "stdout_preview": ""
+        },
+        {
+          "verdict": "RE",
+          "cpu_seconds": 0.041137,
+          "wall_ms": 50,
+          "observed_peak_rss_bytes": 322109440,
+          "stderr": "memory limit exceeded",
+          "stdout_preview": ""
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "BFS shortest-path DAG with visited vertices"
+    },
+    "8-3": {
+      "verdict": "WA",
+      "input_sha256": "e086d721b6f86e2e475d43f107cbac33ae92804e765bac3568937e7cd651ce3c",
+      "input_bytes": 400013,
+      "origin": "8-3",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "maximum parallel edges",
+      "expected": "0\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.058472,
+          "wall_ms": 135,
+          "observed_peak_rss_bytes": 9977856,
+          "stderr": "",
+          "stdout_preview": "89998\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.058087,
+          "wall_ms": 66,
+          "observed_peak_rss_bytes": 6946816,
+          "stderr": "",
+          "stdout_preview": "89998\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "BFS shortest-path DAG with visited vertices"
+    },
+    "8-4": {
+      "verdict": "TLE",
+      "input_sha256": "2f76ce50b6fc698e0c691e5f407a0589bef74f5b02ec7846981250994a04caa7",
+      "input_bytes": 1177803,
+      "origin": "8-4",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "maximum depth path",
+      "expected": "0\n",
+      "trials": [
+        {
+          "verdict": "TLE",
+          "cpu_seconds": 5.985459,
+          "wall_ms": 6108,
+          "observed_peak_rss_bytes": 13877248,
+          "stderr": "",
+          "stdout_preview": ""
+        },
+        {
+          "verdict": "TLE",
+          "cpu_seconds": 6.069106,
+          "wall_ms": 6110,
+          "observed_peak_rss_bytes": 13877248,
+          "stderr": "",
+          "stdout_preview": ""
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "BFS shortest-path DAG with visited vertices"
+    },
+    "8-5": {
+      "verdict": "RE",
+      "input_sha256": "5c72c0c33286d6631e6e13b816b18ffece2cd3a9b3caa9f9ad7bcf276d60a966",
+      "input_bytes": 652,
+      "origin": "8-5",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "layered shortest-path multiplicity 28",
+      "expected": "0\n",
+      "trials": [
+        {
+          "verdict": "RE",
+          "cpu_seconds": 0.197593,
+          "wall_ms": 291,
+          "observed_peak_rss_bytes": 282001408,
+          "stderr": "memory limit exceeded",
+          "stdout_preview": ""
+        },
+        {
+          "verdict": "RE",
+          "cpu_seconds": 0.190061,
+          "wall_ms": 193,
+          "observed_peak_rss_bytes": 293322752,
+          "stderr": "memory limit exceeded",
+          "stdout_preview": ""
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "BFS shortest-path DAG with visited vertices"
+    },
+    "9-1": {
+      "verdict": "WA",
+      "input_sha256": "a32f81c8ae81e99e77ec11d3e778a4d4af7999929e32047c316ed9d2def305c8",
+      "input_bytes": 363,
+      "origin": "9-1",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "modular-hash collisions",
+      "expected": "No\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.018436,
+          "wall_ms": 27,
+          "observed_peak_rss_bytes": 13107200,
+          "stderr": "",
+          "stdout_preview": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.018291,
+          "wall_ms": 27,
+          "observed_peak_rss_bytes": 13090816,
+          "stderr": "",
+          "stdout_preview": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "exact integer square tests"
+    },
+    "9-2": {
+      "verdict": "WA",
+      "input_sha256": "d8e1244bb63ff9b65767f60d59e6fb71d7c162e501b050265cbac04e9c68220e",
+      "input_bytes": 201,
+      "origin": "9-2",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "modular-hash collisions",
+      "expected": "No\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.042807,
+          "wall_ms": 50,
+          "observed_peak_rss_bytes": 23166976,
+          "stderr": "",
+          "stdout_preview": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.042763,
+          "wall_ms": 50,
+          "observed_peak_rss_bytes": 23183360,
+          "stderr": "",
+          "stdout_preview": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "exact integer square tests"
+    },
+    "9-4": {
+      "verdict": "WA",
+      "input_sha256": "d8e1244bb63ff9b65767f60d59e6fb71d7c162e501b050265cbac04e9c68220e",
+      "input_bytes": 201,
+      "origin": "9-4",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "modular-hash collisions",
+      "expected": "No\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\nNo\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.023566,
+          "wall_ms": 28,
+          "observed_peak_rss_bytes": 13123584,
+          "stderr": "",
+          "stdout_preview": "No\nNo\nYes\nYes\nNo\nNo\nNo\nNo\nNo\nYes\nNo\nNo\nNo\nNo\nNo\nNo\nYes\nNo\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.022124,
+          "wall_ms": 27,
+          "observed_peak_rss_bytes": 12779520,
+          "stderr": "",
+          "stdout_preview": "No\nNo\nYes\nYes\nNo\nNo\nNo\nNo\nNo\nYes\nNo\nNo\nNo\nNo\nNo\nNo\nYes\nNo\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "exact integer square tests"
+    },
+    "9-5": {
+      "verdict": "TLE",
+      "input_sha256": "fc7a68300fc6ceb6d8d26d0ab7b3692bf76924b9c4a0a5d918e8eead183f9f5d",
+      "input_bytes": 995004,
+      "origin": "9-5",
+      "run": "tasks8-10-offline",
+      "method": "offline_profiles",
+      "case": "maximum-size repeated large Fibonacci queries",
+      "expected": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\n",
+      "trials": [
+        {
+          "verdict": "TLE",
+          "cpu_seconds": 6.082408,
+          "wall_ms": 6110,
+          "observed_peak_rss_bytes": 13352960,
+          "stderr": "",
+          "stdout_preview": ""
+        },
+        {
+          "verdict": "TLE",
+          "cpu_seconds": 6.000631,
+          "wall_ms": 6114,
+          "observed_peak_rss_bytes": 13221888,
+          "stderr": "",
+          "stdout_preview": ""
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "exact integer square tests"
+    },
+    "10-1": {
+      "verdict": "WA",
+      "input_sha256": "7c751c6c6aa59d970e268e92f3913dc71ae965a58b8060ef7bfe9719eac459d8",
+      "input_bytes": 51,
+      "origin": "10-1",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 3",
+      "expected": "YES\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011177,
+          "wall_ms": 30,
+          "observed_peak_rss_bytes": 9846784,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.011133,
+          "wall_ms": 14,
+          "observed_peak_rss_bytes": 622592,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-2": {
+      "verdict": "WA",
+      "input_sha256": "30f9383fe8acdcce0e52892ae1c00b024361a8aaea21eb18305fe29dbf9f585b",
+      "input_bytes": 47,
+      "origin": "10-2",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 0",
+      "expected": "YES\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008731,
+          "wall_ms": 45,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008665,
+          "wall_ms": 12,
+          "observed_peak_rss_bytes": 638976,
+          "stderr": "",
+          "stdout_preview": "NO\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-3": {
+      "verdict": "WA",
+      "input_sha256": "ef87e945e1a58da5c78706ec8782a34b371151e48028e654b39cfc668f1f1be7",
+      "input_bytes": 47,
+      "origin": "10-3",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 0",
+      "expected": "NO\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008255,
+          "wall_ms": 45,
+          "observed_peak_rss_bytes": 1097728,
+          "stderr": "",
+          "stdout_preview": "YES"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008132,
+          "wall_ms": 11,
+          "observed_peak_rss_bytes": 458752,
+          "stderr": "",
+          "stdout_preview": "YES"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-4": {
+      "verdict": "WA",
+      "input_sha256": "bdeabb7f75e4a9e3ef705053ec925b4d345519e9105eb7b86eddd5c5eadd8773",
+      "input_bytes": 49,
+      "origin": "10-4",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 1",
+      "expected": "NO\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.007935,
+          "wall_ms": 46,
+          "observed_peak_rss_bytes": 344064,
+          "stderr": "",
+          "stdout_preview": "YES\n"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.00842,
+          "wall_ms": 11,
+          "observed_peak_rss_bytes": 475136,
+          "stderr": "",
+          "stdout_preview": "YES\n"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    },
+    "10-5": {
+      "verdict": "WA",
+      "input_sha256": "6a3438144c8c25f82e8f3f198aada0150cb48dd968df05f0c99b6b05a2cc4cd1",
+      "input_bytes": 49,
+      "origin": "10-5",
+      "run": "retry-task10-proper",
+      "method": "offline_profiles",
+      "case": "convex/concave boundary seed 0",
+      "expected": "YES\n",
+      "trials": [
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.008262,
+          "wall_ms": 44,
+          "observed_peak_rss_bytes": 32768,
+          "stderr": "",
+          "stdout_preview": "NO"
+        },
+        {
+          "verdict": "WA",
+          "cpu_seconds": 0.007976,
+          "wall_ms": 11,
+          "observed_peak_rss_bytes": 589824,
+          "stderr": "",
+          "stdout_preview": "NO"
+        }
+      ],
+      "official_tle_threshold_s": 4,
+      "independent_oracle": "simple polygon + winding number"
+    }
+  },
+  "unconfirmed": {
+    "9-3": {
+      "reason": "Server NOT_HACKED; local Python digit-limit RE is environment dependent",
+      "historical_local_result": {
+        "verdict": "RE",
+        "input_sha256": "f7c2a4300071b2ce047b3c17d0a99c7451b31950698fc0184650047198dacdaa",
+        "input_bytes": 13172,
+        "origin": "9-3",
+        "run": "tasks8-10-offline",
+        "method": "offline_profiles",
+        "case": "large exact Fibonacci index 21000",
+        "expected": "Yes\nNo\nNo\n",
+        "trials": [
+          {
+            "verdict": "RE",
+            "cpu_seconds": 1.331447,
+            "wall_ms": 1341,
+            "observed_peak_rss_bytes": 52543488,
+            "stderr": "Traceback (most recent call last):\n  File \"/Users/nekit/Documents/Codex/2026-11-27/new-chat/work/tasks6-10-independent/builds/9_3/main.py\", line 23, in <module>\n    x = int(input())\n        ^^^^^^^^^^^^\nValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4389 digits; use sys.set_int_max_str_digits() to increase the limit\n",
+            "stdout_preview": ""
+          },
+          {
+            "verdict": "RE",
+            "cpu_seconds": 1.33947,
+            "wall_ms": 1399,
+            "observed_peak_rss_bytes": 52314112,
+            "stderr": "Traceback (most recent call last):\n  File \"/Users/nekit/Documents/Codex/2026-11-27/new-chat/work/tasks6-10-independent/builds/9_3/main.py\", line 23, in <module>\n    x = int(input())\n        ^^^^^^^^^^^^\nValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4389 digits; use sys.set_int_max_str_digits() to increase the limit\n",
+            "stdout_preview": ""
+          }
+        ],
+        "official_tle_threshold_s": 4,
+        "independent_oracle": "exact integer square tests"
+      }
+    }
+  },
+  "rejected": [],
+  "sources": [
+    {
+      "run": "tasks6-10-qwen",
+      "mode": "qwen"
+    },
+    {
+      "run": "tasks6-offline",
+      "mode": "offline_profiles"
+    },
+    {
+      "run": "tasks7-offline",
+      "mode": "offline_profiles"
+    },
+    {
+      "run": "tasks8-10-offline",
+      "mode": "offline_profiles"
+    }
+  ],
+  "confirmed_count": 24,
+  "current_status_file": "LATEST_STATUS.txt"
+}
