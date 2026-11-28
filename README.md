@@ -1,125 +1,178 @@
-# CounterTest AI — backend
+# CounterTest — агент поиска контртестов (Хак-контест ФКН × Авито)
 
-ИИ-агент ищет контртест (WA / RE / TLE) для неверного решения по условию задачи.
+Система ищет **контртест**: допустимые входные данные, на которых неверное решение алгоритмической задачи
+получает **WA** (неверный ответ), **RE** (ошибку выполнения) или **TLE** (превышение времени).
+
+- **Вход:** условие задачи, код неверного решения и авторское решение.
+- **Модель:** Qwen Coder (`Qwen/Qwen3-Coder-Next`) через endpoint конкурса
+  `https://hack-contest.hse-hack-club.ru/v1/chat/completions`.
+- **Выход:** файлы `N-M.in` (номер задачи, номер решения), собранные в `submission.zip`.
+
+Ключ команды хранится только локально в `.env` и в репозиторий не попадает.
+
+## Как это работает
+
+Конвейер для каждой пары «условие + неверное решение»:
+
+1. разбор условия: спецификация, лимиты, валидатор входа;
+2. анализ кода неверного решения (границы, переполнения, крайние случаи) с опорой на авторское решение;
+3. целевые тесты и тесты максимального размера (под TLE);
+4. полный перебор малых входов (для задач с явно заданной структурой входа);
+5. стресс-тестирование: случайные малые тесты, сравнение с авторским решением;
+6. повторная проверка найденного теста: допустимость по валидатору, повторный запуск, запас по времени для TLE.
+
+Тест попадает в посылку только после проверки (`verified=true`). Если авторское решение падает или не укладывается
+во время, это `no_ref`, а не контртест.
+
+Для отдельных задач набора HSE есть программные профили без обращения к модели (`app/contest_profiles.py`,
+`scripts/stress_file_manager.py`). Они написаны под конкретные условия, выбираются явно и не являются
+универсальным решением для любых задач.
+
+## Установка
+
+Нужны Python 3.10+ и компиляторы для языков решений. Для C++ используйте **GNU g++** (C++17).
+На macOS `/usr/bin/g++` обычно Apple Clang: путь к GNU g++ задаётся переменной `CXX`
+(например, `/opt/homebrew/bin/g++-16`).
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+В `.env` впишите ключ команды после `TEAM_API_KEY=` (тот же ключ используется как `HACK_TOKEN` для `client.py`):
+
+```dotenv
+LLM_PROVIDER=qwen
+TEAM_API_KEY=
+MAX_CONCURRENT_JOBS=1
+```
+
+Файл `.env` и каталог `.secrets/` в git не добавляются (см. `.gitignore`).
+Для запуска без сети и без ключа используется режим `--mode samples` (ниже).
 
 ## Запуск
+
+Команды выполняются из корня проекта. Условия, авторские и неверные решения берутся из ZIP или каталога
+(`datasets/problems.zip`; формат описан ниже).
+
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env                                    # и впишите LLM_PROVIDER / LLM_API_KEY / LLM_MODEL
-set -a; source .env; set +a                             # Windows: задайте переменные вручную
-uvicorn app.main:app --reload --port 8000
-```
-Без ключей работает демо: `LLM_PROVIDER=mock` (знает только задачу «сумма массива» из макета).
-Проверка ядра без сервера: `python tests/smoke_core.py`.
-Для C++ нужен `g++`, для Java — `javac`/`java`, для JS — `node`, для Go — `go` (на сервере).
-Документация API: http://localhost:8000/docs
+# задачи 6–10 через Qwen
+python run_team.py --tasks 6-10 --mode qwen
 
-## Подключение GigaChat
-1. Личный кабинет GigaChat API (Studio) -> создать проект -> «Настройки API» -> «Получить ключ». Это **ключ авторизации**.
-2. Скачать корневой сертификат НУЦ Минцифры (PEM) и положить рядом, например `certs/russian_trusted_root_ca.pem`.
-3. В `.env`:
-```
-LLM_PROVIDER=gigachat
-LLM_API_KEY=<ключ авторизации>
-LLM_MODEL=GigaChat-Pro                 # или GigaChat-Max / GigaChat; список покажет check_llm.py
-GIGACHAT_SCOPE=GIGACHAT_API_PERS       # физлица; для юрлиц B2B / CORP
-GIGACHAT_CA_BUNDLE_FILE=certs/russian_trusted_root_ca.pem
-MAX_CONCURRENT_JOBS=1                  # у личного доступа ограничены параллельные потоки
-```
-4. Проверка: `python tests/check_llm.py` (связь, модели, JSON, валидатор+эталон), затем `python tests/check_llm.py --full`
-   (полный прогон агента на демо-задаче). Ошибки сопровождаются подсказками (сертификат, scope, лимиты).
-5. Клиент сам обменивает ключ на токен (живёт 30 минут), кэширует и обновляет его, повторяет запрос при 401 и 429.
-   Без интернета клиент проверяется так: `python tests/test_gigachat_fake.py` (локальный фейковый сервер).
+# отдельные пары
+python run_team.py --only 6-1,7-3 --mode qwen
 
-## Как это устроено
-```
-app/
-  config.py    настройки (.env)
-  llm.py       клиенты LLM: mock | openai-совместимый | anthropic  (интерфейс LLM.complete)
-  prompts.py   ВСЕ промпты
-  sandbox.py   компиляция и запуск кода с лимитами времени/памяти/вывода
-  checker.py   сравнение ответов (tokens | float | exact)
-  agent.py     конвейер шагов (ядро)
-  jobs.py      фоновые задачи, поток событий, отмена
-  files.py     текст из txt/md/pdf/docx
-  main.py      HTTP-маршруты
-```
-Конвейер: **разбор условия** (LLM -> валидатор входа + эталонное решение) -> **гипотезы об ошибке**
--> **проверка граничных случаев** -> **стресс-тест** (случайные малые тесты против эталона) -> **верификация**
-(повторный прогон + объяснение). Каждый тест сначала проходит валидатор: невалидные тесты отбрасываются.
-
-## API
-| Метод | Путь | Назначение |
-|---|---|---|
-| GET | `/api/meta` | названия шагов и языки |
-| POST | `/api/jobs` | `{language, statement, code}` -> `{id}` |
-| POST | `/api/jobs/upload` | то же, multipart (`statement_file`/`statement_text`, `code_file`/`code_text`) |
-| GET | `/api/jobs/{id}/events` | SSE: `step` / `log` / `result` / `error` / `cancelled` |
-| GET | `/api/jobs/{id}` | статус и результат (если нет SSE) |
-| GET | `/api/jobs/{id}/test` | полный текст контртеста (файлом) |
-| POST | `/api/jobs/{id}/cancel` | отмена |
-| POST | `/api/solve` | синхронно: условие + код -> результат (для автопроверки организаторов) |
-
-Результат:
-```json
-{"status":"found|not_found","found":true,"verdict":"WA|RE|TLE|OK",
- "input":"превью до 3000 симв.","inputTruncated":false,"inputSize":37,
- "expected":"...","actual":"...","explanation":"HTML только с <code>/<sup>",
- "attempts":[{"name":"n = 1","kind":"hypothesis","status":"no_diff|wa|re|tle|invalid|no_ref|error"}],
- "checked":[{"name":"n = 1","ok":true}],"tests":12,"timeMs":4120}
+# без модели: программные профили (задачи 6–10), малый перебор, проверка на примерах
+python run_team.py --tasks 6-10 --mode profiles --seconds 150
+python run_team.py --tasks 1 --mode exhaustive
+python run_team.py --tasks 2 --mode samples
 ```
 
-## Что менять, когда придёт ТЗ
-- **Формат входа/выхода** (API, файлы, один скрипт): `main.py`, при необходимости новый маршрут рядом с `/api/solve`.
-- **Язык решений**: строка в `sandbox.LANGS`.
-- **Несколько правильных ответов**: LLM ставит `multiple_answers`, WA тогда не ищется. Нужен свой чекер — в `checker.py`.
-- **Какие модели разрешены / лимиты запросов**: `.env`, `llm.py`.
-- **Новая стратегия**: класс `Step` в `agent.py` + строка в `default_pipeline()`
-  (идеи: минимизация теста, несколько эталонов, разные температуры, мутации тестов).
-- **Метрика лидерборда**: при необходимости добавьте в конвейер попытки до первого успеха, лимит токенов и т.п.
+Режимы: `qwen`, `samples`, `exhaustive`, `file-manager`, `profiles`. Результат запуска:
 
-## Безопасность и ограничения
-- Песочница лёгкая (подпроцесс + rlimit; на Windows лимит памяти не работает). Для финала запускайте в Docker
-  без сети (`--network none --memory 1g --pids-limit 256 --read-only`), иначе чужой код — риск для машины.
-- Нужна уверенность в эталоне: LLM может написать неверный брутфорс. Агент отбрасывает тест, если эталон падает,
-  но неверный ответ эталона он не поймает — проверяйте на своём мини-полигоне.
-- Состояние задач хранится в памяти процесса (перезапуск = история теряется).
-
-## Подключение фронтенда (`app.js`)
-Замените объект `API` на код ниже, в `runAnalysis` оберните вызов в `try/catch` (показать ошибку, вернуть форму)
-и перед первым рендером вызовите `await API.init()`.
-```js
-const API = {
-  STEPS: [],
-  async init() { this.STEPS = (await (await fetch("/api/meta")).json()).steps; },
-
-  async analyze(payload, onStep) {
-    let res;
-    if (payload.statement instanceof File || payload.code instanceof File) {
-      const fd = new FormData();
-      fd.append("language", payload.language);
-      payload.statement instanceof File ? fd.append("statement_file", payload.statement) : fd.append("statement_text", payload.statement);
-      payload.code instanceof File ? fd.append("code_file", payload.code) : fd.append("code_text", payload.code);
-      res = await fetch("/api/jobs/upload", { method: "POST", body: fd });
-    } else {
-      res = await fetch("/api/jobs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    }
-    if (!res.ok) throw new Error((await res.json()).detail || "Ошибка запроса");
-    const { id } = await res.json();
-
-    return new Promise((resolve, reject) => {
-      const es = new EventSource(`/api/jobs/${id}/events`);
-      es.onmessage = e => {
-        const ev = JSON.parse(e.data);
-        if (ev.type === "step") onStep(ev.index);
-        else if (ev.type === "result") { es.close(); resolve({ ...ev.result, jobId: id }); }
-        else if (ev.type === "error" || ev.type === "cancelled") { es.close(); reject(new Error(ev.message || "Отменено")); }
-      };
-      es.onerror = () => { es.close(); reject(new Error("Потеряно соединение с сервером")); };
-    });
-  },
-};
+```text
+runs/<имя>/
+  state.json         # результат каждой пары, причины ошибок
+  summary.json       # общая сводка
+  tests/N-M.in       # подтверждённые тесты
+  submission.zip     # только подтверждённые тесты, файлы прямо в корне архива
 ```
-Кнопка «Скачать тест» -> `window.location = "/api/jobs/" + r.jobId + "/test"` (полный тест, а не превью).
-Если фронтенд открыт с другого адреса — замените `/api/...` на полный URL сервера (CORS уже разрешён).
+
+Повторный запуск той же командой продолжает работу: завершённые пары пропускаются.
+Флаги `--retry-errors` и `--rerun-not-found` повторяют неудачные пары. При изменении кода, модели или настроек
+используйте новый каталог `--output`.
+
+Если на запрос к модели приходит `insufficient_quota`, запросы прекращаются, а результаты сохраняются;
+оставшиеся пары можно закрыть режимами без модели.
+
+## Отправка на проверку
+
+1. **Через форму** на сайте конкурса: «Загрузить контртесты», файл `submission.zip`
+   (файлы `N-M.in` лежат в корне архива, без папок).
+2. **Скриптом** `submit_and_watch.py` (рядом с `client.py`): проверяет архив, пропускает уже взломанные пары,
+   отправляет, ждёт проверки и печатает итог.
+
+   ```bash
+   python3 submit_and_watch.py runs/<имя>/submission.zip --dry-run   # проверка без отправки
+   python3 submit_and_watch.py runs/<имя>/submission.zip
+   ```
+3. **Из конкурсного запуска**: `python scripts/run_contest.py ... --submit`.
+
+Официальный клиент `client.py` читает токен из `HACK_TOKEN`, `HACK_TOKEN_FILE` или `.secrets/participant.token`:
+
+```bash
+python3 client.py problems          # список задач
+python3 client.py problem 2-5       # условие и код неверного решения
+python3 client.py progress          # сколько пар взломано
+python3 client.py status <id>       # результат посылки
+```
+
+Ограничения сервера: между посылками 30 секунд, не больше 3 проверок в очереди, архив до 15 МиБ и 128 файлов.
+
+## Формат набора задач
+
+```text
+1/
+  statement.md
+  1-correct.cpp      # авторское решение (одно на задачу)
+  1-1.cpp            # неверные решения: 1-1, 1-2, ...
+  1-2.py
+2/
+  statement.md
+  2-correct.py
+  2-1.py
+```
+
+Поддерживаются `.py`, `.cpp`, `.java`, `.js`, `.go`; язык определяется по каждому файлу.
+Для проверки авторского решения на примерах в `statement.md` используются блоки `**Ввод**` и `**Вывод**`.
+Лимиты и режимы проверки по задачам задаются в `configs/hse-2026.json`
+(для другого набора задач создайте свой JSON с полями `defaults` и `tasks`).
+
+## Результаты
+
+Онлайн-этап: взломано **50 из 50** пар по данным кабинета команды.
+Подробности по задачам 6–10 и проверкам лежат в `results/` и `verification/`.
+
+## Что важно знать об ограничениях
+
+- Время TLE, измеренное локально, не гарантирует такой же результат на сервере организаторов: итоговый вердикт даёт он.
+- Песочница запускает программы подпроцессом с лимитами по времени и памяти (RSS), но без изоляции файлов и сети.
+  Чужой код запускайте в отдельном окружении.
+- Программные профили (`app/contest_profiles.py`) рассчитаны на задачи набора HSE 2026.
+- Для задач с несколькими правильными ответами сравнение токенов не подходит: нужен отдельный checker
+  (для «Турнира» и «Файлового менеджера» он есть).
+
+## Тесты проекта
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/test_contest_regressions.py -q
+python tests/smoke_core.py
+```
+
+## HTTP API (необязательно)
+
+Тот же конвейер доступен как HTTP API, например для интеграции с другими инструментами:
+
+```bash
+python -m uvicorn app.main:app --port 8000
+```
+
+Документация маршрутов: `http://localhost:8000/docs` (`/api/jobs`, `/api/solve`, `/api/solve_many`).
+Для локального состояния запускайте один процесс сервера.
+
+## Структура проекта
+
+```text
+run_team.py          # запуск выбранных задач, сбор submission.zip
+client.py            # официальный клиент конкурса
+submit_and_watch.py  # отправка и ожидание результата
+app/                 # агент: разбор условия, генерация тестов, стресс, песочница, checker, профили
+scripts/             # полный конкурсный запуск, офлайн-профили, перепроверка
+configs/             # лимиты и настройки задач
+datasets/            # набор задач (условия, авторские и неверные решения)
+tests/               # регрессии и вспомогательные проверки
+results/, verification/   # итоги и перепроверки
+```
